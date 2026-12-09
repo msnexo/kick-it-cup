@@ -213,6 +213,61 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
   .qr .date{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qr .title,.qr .sub,.qr p{color:#000}
 }
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.p-start .top .brand{visibility:hidden}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,13,15,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;padding:4px 0}
+.bnav svg{width:24px;height:24px}
+.bnav a.on{color:var(--txt)}
+.bnav a.on svg{color:var(--red2)}
+.hero2{display:flex;align-items:center;gap:14px;padding:18px 0 2px}
+.crown2{width:46px;height:30px;flex:none}
+.hero2 .title{font-size:44px}
+.meta2{display:flex;align-items:center;gap:10px;margin-top:6px;color:var(--mut);font-size:14px}
+.date2{background:var(--red);color:#fff;padding:3px 12px;font-size:19px;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
+.demo1{font-size:13px;color:var(--mut);margin-top:12px}
+.demo1 b{color:var(--red2)}
+a.live{display:block;text-decoration:none;margin-top:16px}
+.live .lbl .mn{margin-left:auto;color:var(--mut);font-weight:600;letter-spacing:0}
+.next{display:grid;gap:6px}
+.next div{display:flex;gap:12px}
+.next span{width:46px;flex:none}
+.st.s{font-size:24px}
+.st.s::before{height:24px;width:10px}
+.dayrow{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.dayrow:last-of-type{border-bottom:0}
+.dl{font-size:19px;padding-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:7px 12px;font-weight:600;font-size:15px;text-decoration:none}
+.chip.lv{border-color:var(--red)}
+.chip .ok{color:var(--green);font-size:13px}
+.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red2);animation:pulse 1.4s infinite;vertical-align:middle}
+.sponline{display:block;margin-top:22px;padding:12px 14px;border:1px dashed #3a3a42;color:var(--mut);font-size:14px;text-decoration:none}
+.sponline b{color:var(--txt)}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:14px;background:var(--card);border:1px solid var(--line);padding:4px}
+.seg::-webkit-scrollbar{display:none}
+.seg a{flex:1 0 auto;text-align:center;padding:8px 10px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;white-space:nowrap}
+.seg a.on{background:var(--red);color:#fff}
+.metaline{color:var(--mut);font-size:14px;margin-top:10px}
+.fold{background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.fold summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary .mut{font-weight:500}
+.fold summary::after{content:"▾";margin-left:auto;color:var(--mut)}
+.fold[open] summary::after{content:"▴"}
+.crow{display:grid;grid-template-columns:1fr 50px 1fr;gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.crow b{text-align:center;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:20px}
+.crow .l{text-align:right}
+.more summary{color:var(--red2);font-weight:600;padding:8px 0 12px;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.rk.first{border-left:4px solid var(--red)}
+.tagx{font-family:Barlow;font-style:normal;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--mut);border:1px solid var(--line);padding:2px 8px;margin-left:6px;vertical-align:middle}
+.kr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kr:last-child{border-bottom:0}
+.kl{color:var(--red2)!important;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.lrow{display:block;background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;text-decoration:none}
+.lrow b{display:block;font-weight:700}
+.lrow span{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
@@ -223,6 +278,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
   <button class="ib" id="bChef">Chef</button>
 </div></header>
 <main class="wrap" id="app"></main>
+<nav class="bnav noprint" id="bnav"></nav>
 <div id="tv" class="tv hidden"></div>
 
 <script>
@@ -382,81 +438,79 @@ function toast(t){ const d = document.createElement('div'); d.className = 'toast
 const crown = '<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 L8 6 L22 20 L32 4 L42 20 L56 6 L60 34 Z" fill="none" stroke="#e11d2a" stroke-width="4.5" stroke-linejoin="round"/></svg>';
 
 /* ============ Ansichten ============ */
-function route(){ const h = location.hash.replace(/^#\/?/, '').split('/'); return {p: h[0] || 'start', id: h[1], tab: h[2] || 'spielplan'}; }
+function route(){ const h = location.hash.replace(/^#\/?/, '').split('/'); return {p: h[0] || 'start', id: h[1], tab: h[2] || 'spiele'}; }
+function aktKlasse(){ const L = liveInfo(); return K(sessionStorage.getItem('kic-k')) || (L && L.k) || S.klassen[0]; }
+const ICON = {
+  start:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  spiele:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 13h3M8 16h6" stroke="currentColor" stroke-width="2"/></svg>',
+  essen:'<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1-3 4-3 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  infos:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 
 function render(){
   const R = route();
   $('#bChef').textContent = CHEF ? 'Chef ✓' : 'Chef';
   $('#bChef').classList.toggle('red', CHEF);
   if (R.p === 'tv'){ openTV(); return; } else closeTV();
+  if (R.p === 'spiele'){ const k = aktKlasse(); if (k){ location.replace('#/k/' + k.id); return; } }
+  if (R.p === 'k') sessionStorage.setItem('kic-k', R.id);
+  document.body.className = 'p-' + R.p;
   let h = '';
-  if (CHEF) h += `<div class="chef"><span class="h">Chef-Ansicht</span><p>Änderungen sind sofort sichtbar. Tippe auf Felder, um sie zu ändern.</p><button onclick="setChef(false)">Besucher-Ansicht</button></div>`;
+  if (CHEF) h += `<div class="chef"><span class="h">Chef-Ansicht</span><p>Änderungen sind sofort sichtbar.</p><button onclick="setChef(false)">Besucher-Ansicht</button></div>`;
   if (R.p === 'qr') h += viewQR();
-  else if (R.p === 'k'){ const k = S.klassen.find(x => x.id === R.id); h += k ? viewKlasse(k, R.tab) : viewStart(); }
-  else h += viewStart();
+  else if (R.p === 'essen') h += viewEssen();
+  else if (R.p === 'infos') h += viewInfos();
+  else if (R.p === 'k'){ const k = K(R.id); h += k ? viewKlasse(k, R.tab) : viewLive(); }
+  else h += viewLive();
   h += `<div class="foot noprint">Kick It Cup 2027 · ${esc(S.info.verein)}<br>Demo von <a href="https://msnexo.de" target="_blank" rel="noopener">MS Nexo</a></div>`;
   $('#app').innerHTML = h;
+  const act = R.p === 'k' ? 'spiele' : ['essen','infos'].includes(R.p) ? R.p : 'start';
+  $('#bnav').innerHTML = [['start','Live'],['spiele','Spiele'],['essen','Essen'],['infos','Infos']]
+    .map(([id, l]) => `<a href="#/${id === 'start' ? '' : id}" class="${act === id ? 'on' : ''}">${ICON[id]}<span>${l}</span></a>`).join('');
+  $('#bnav').classList.toggle('hidden', R.p === 'qr');
   const on = $('.tab.on'); if (on && on.parentNode) on.parentNode.scrollLeft = on.offsetLeft - 60;
 }
 
-function hero(){
-  return `<section class="hero">${crown}<span class="slash"></span>
-    <h1 class="title h">KICK <b>IT</b> CUP</h1>
-    <div class="date h">${esc(S.info.datum)}</div>
-    <div class="sub h">${esc(S.info.untertitel)}</div>
-    <div class="club">${esc(S.info.verein)}</div></section>`;
-}
 function tabsBar(cur){
   const ks = [...S.klassen].sort((a,b) => TAG_ORDER.indexOf(a.tag) - TAG_ORDER.indexOf(b.tag));
-  return `<nav class="tabs"><a class="tab h ${!cur?'on':''}" href="#/"><small>&nbsp;</small><span>Start</span></a>` +
-    ks.map(k => `<a class="tab h ${cur===k.id?'on':''}" href="#/k/${k.id}"><small>${k.tag.toUpperCase()}</small><span>${esc(k.name)}</span></a>`).join('') + `</nav>`;
+  return `<nav class="tabs">` + ks.map(k => { const lv = spiele(k).some(g => g.e && g.e.st === 'live');
+    return `<a class="tab h ${cur===k.id?'on':''}" href="#/k/${k.id}"><small>${k.tag.toUpperCase()}${lv ? ' <i class="ldot"></i>' : ''}</small><span>${esc(k.name)}</span></a>`; }).join('') + `</nav>`;
 }
 function liveBox(){
   const L = liveInfo(); if (!L) return '';
   const {k, g, nx} = L;
+  const weitere = spiele(k).filter(x => !x.e && x.nr > (g || nx).nr).slice(0, g ? 2 : 2);
+  const liste = (g ? [nx, ...weitere.slice(1)] : weitere).filter(Boolean).slice(0, 2);
+  const nextHtml = liste.length ? `<div class="next">${liste.map(x => `<div><span>${x.zeit || 'Spiel ' + x.nr}</span><b>${esc(tn(k,x.h))} – ${esc(tn(k,x.a))}</b></div>`).join('')}</div>` : '';
   if (g){
-    return `<a class="live" href="#/k/${k.id}" style="display:block;text-decoration:none">
-      <div class="lbl"><span class="dot"></span>LIVE · ${esc(k.name)} · Spiel ${g.nr}</div>
-      <div class="row"><div class="tm r">${esc(tn(k,g.h))}</div><div class="sc h">${g.e.h} : ${g.e.a}</div><div class="tm">${esc(tn(k,g.a))}</div></div>
-      <div class="meta"><span>${minute(g.e,k)}. Minute von ${k.min}</span><span>${TAGE[k.tag]} · Sporthalle Nahe</span></div>
-      ${nx ? `<div class="next">Danach${nx.zeit?' um '+nx.zeit:''}: <b>${esc(tn(k,nx.h))} – ${esc(tn(k,nx.a))}</b></div>` : ''}</a>`;
+    return `<a class="live" href="#/k/${k.id}">
+      <div class="lbl"><span class="dot"></span>LIVE · ${esc(k.name)}<span class="mn">${minute(g.e,k)}' / ${k.min}'</span></div>
+      <div class="row"><div class="tm r">${esc(tn(k,g.h))}</div><div class="sc h">${g.e.h}:${g.e.a}</div><div class="tm">${esc(tn(k,g.a))}</div></div>${nextHtml}</a>`;
   }
-  return `<a class="live" href="#/k/${k.id}" style="display:block;text-decoration:none">
-    <div class="lbl" style="color:var(--mut)">NÄCHSTES SPIEL · ${esc(k.name)}</div>
-    <div class="row"><div class="tm r">${esc(tn(k,nx.h))}</div><div class="sc h">${nx.zeit || '–:–'}</div><div class="tm">${esc(tn(k,nx.a))}</div></div>
-    <div class="meta"><span>${TAGE[k.tag]} · Spiel ${nx.nr}</span></div></a>`;
+  return `<a class="live" href="#/k/${k.id}">
+    <div class="lbl" style="color:var(--mut)">NÄCHSTES SPIEL · ${esc(k.name)}<span class="mn">${TAGE[k.tag]}</span></div>
+    <div class="row"><div class="tm r">${esc(tn(k,nx.h))}</div><div class="sc h" style="font-size:40px">${nx.zeit || 'vs'}</div><div class="tm">${esc(tn(k,nx.a))}</div></div>${nextHtml}</a>`;
+}
+function chip(k){
+  const lv = spiele(k).some(g => g.e && g.e.st === 'live'), done = fertigAlle(k);
+  return `<a class="chip ${lv ? 'lv' : ''}" href="#/k/${k.id}">${lv ? '<i class="ldot"></i>' : ''}${esc(k.name)}${done ? '<span class="ok">✓</span>' : ''}</a>`;
 }
 
-function viewStart(){
-  let h = hero() + tabsBar(null);
-  if (!CHEF) h += `<div class="demo"><b>Demo.</b> Teams, Ergebnisse und Torschützen sind Beispieldaten. Termin, Ort und Speisekarte sind echt.</div>`;
+function viewLive(){
+  let h = `<section class="hero2">${crown.replace('class="crown"','class="crown2"')}<div><h1 class="title h">KICK <b>IT</b> CUP</h1>
+    <div class="meta2"><span class="date2 h">${esc(S.info.datum)}</span><span>Sporthalle Nahe</span></div></div></section>`;
+  if (!CHEF) h += `<p class="demo1"><b>Demo</b> · Teams und Ergebnisse sind Beispiele</p>`;
   h += liveBox();
-  // Spieltage
-  TAG_ORDER.forEach(tag => {
-    const ks = S.klassen.filter(k => k.tag === tag); if (!ks.length) return;
-    h += `<section class="sec"><h2 class="st h">${TAGE[tag]}</h2>` + ks.map(k => {
-      const sp = spiele(k), f = sp.filter(g => g.e && g.e.st === 'fertig').length, lv = sp.some(g => g.e && g.e.st === 'live');
-      const sub = k.teams.length < 2 ? 'Teams folgen' : `${k.teams.length} Teams · ${f} von ${sp.length} Spielen${k.anpfiff ? ' · ab ' + k.anpfiff + ' Uhr' : ''}`;
-      return `<a class="card" href="#/k/${k.id}"><div class="h">${esc(k.name)}${lv ? ' <span style="color:var(--red2);font-size:16px;vertical-align:middle">● LIVE</span>' : ''}</div><p>${sub}</p></a>`;
-    }).join('') + `</section>`;
-  });
-  if (CHEF) h += `<button class="btn ghost" style="width:100%;margin-top:4px" onclick="neueKlasse()">+ Altersklasse hinzufügen</button>`;
+  h += `<section class="sec"><h2 class="st s h">Spieltage</h2>` + TAG_ORDER.map(tag => {
+    const ks = S.klassen.filter(k => k.tag === tag); if (!ks.length) return '';
+    return `<div class="dayrow"><div class="dl h">${TAGE[tag]}</div><div class="chips">${ks.map(chip).join('')}</div></div>`;
+  }).join('') + (CHEF ? `<button class="btn ghost" style="width:100%;margin-top:12px" onclick="neueKlasse()">+ Altersklasse hinzufügen</button>` : '') + `</section>`;
+  const sp = S.sponsoren.filter(Boolean);
+  h += `<a class="sponline" href="#/infos">${sp.length ? 'Mit Unterstützung von <b>' + sp.map(esc).join(' · ') + '</b>' : 'Sponsor werden: <b>Ihr Logo auf dem Turnier</b>'} →</a>`;
+  return h;
+}
 
-  // Infos
-  h += `<section class="sec"><h2 class="st h">Das Turnier</h2>`;
-  if (CHEF){
-    h += S.karten.map((c, i) => `<div class="ed f">
-      <div class="irow"><input class="in" value="${esc(c.t)}" onchange="S.karten[${i}].t=this.value;save()"><button class="x" onclick="S.karten.splice(${i},1);save()">×</button></div>
-      <input class="in" value="${esc(c.z)}" onchange="S.karten[${i}].z=this.value;save()">
-      <textarea class="in" onchange="S.karten[${i}].x=this.value;save()">${esc(c.x)}</textarea></div>`).join('') +
-      `<button class="btn ghost" onclick="S.karten.push({t:'Neue Karte',z:'',x:''});save()">Karte hinzufügen</button>`;
-  } else {
-    h += `<div class="grid2">` + S.karten.map(c => `<div class="card"><p style="color:var(--red2);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px">${esc(c.t)}</p><div class="h" style="margin-top:4px">${esc(c.z)}</div><p style="white-space:pre-line">${esc(c.x)}</p>${c.map ? `<p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.x.replace(/\n/g,' '))}" target="_blank" rel="noopener" style="color:var(--red2);font-weight:600">Route planen →</a></p>` : ''}</div>`).join('') + `</div>`;
-  }
-  h += `</section>`;
-
-  // Essen
-  h += `<section class="sec"><h2 class="st h">Essen & Trinken</h2>`;
+function viewEssen(){
+  let h = `<section class="sec" style="margin-top:22px"><h2 class="st h">Essen & Trinken</h2>`;
   if (CHEF){
     h += `<input class="in" value="${esc(S.essenText)}" onchange="S.essenText=this.value;save()" style="margin-bottom:12px">` +
       S.essen.map((g, gi) => `<div class="ed">
@@ -466,62 +520,74 @@ function viewStart(){
         `<div class="irow3" style="margin-top:12px"><input class="in" placeholder="Neu: Name" id="nn${gi}"><input class="in" placeholder="Preis" id="np${gi}"><button class="x" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="addItem(${gi})">+</button></div></div>`).join('') +
       `<button class="btn ghost" onclick="S.essen.push({g:'Neue Gruppe',items:[]});save()">Gruppe hinzufügen</button>`;
   } else {
-    h += `<p class="mut" style="margin-bottom:6px">${esc(S.essenText)}</p><div class="grid2">` + S.essen.map(g => `<div class="card menu"><div class="mg h">${esc(g.g)}</div>` +
-      g.items.map(it => `<div class="it"><div><b>${esc(it.n)}</b>${it.z ? `<span>${esc(it.z)}</span>` : ''}</div><div class="pr">${esc(it.p)} €</div></div>`).join('') + `</div>`).join('') + `</div>`;
+    h += `<p class="mut" style="margin-bottom:10px">${esc(S.essenText)}</p>` + S.essen.map(g => `<div class="card menu"><div class="mg h">${esc(g.g)}</div>` +
+      g.items.map(it => `<div class="it"><div><b>${esc(it.n)}</b>${it.z ? `<span>${esc(it.z)}</span>` : ''}</div><div class="pr">${esc(it.p)} €</div></div>`).join('') + `</div>`).join('');
   }
-  h += `</section>`;
+  return h + `</section>`;
+}
 
-  // Sponsoren
-  h += `<section class="sec"><h2 class="st h">Unsere Sponsoren</h2>`;
+function viewInfos(){
+  let h = `<section class="sec" style="margin-top:22px"><h2 class="st h">Das Turnier</h2>`;
+  if (CHEF){
+    h += S.karten.map((c, i) => `<div class="ed f">
+      <div class="irow"><input class="in" value="${esc(c.t)}" onchange="S.karten[${i}].t=this.value;save()"><button class="x" onclick="S.karten.splice(${i},1);save()">×</button></div>
+      <input class="in" value="${esc(c.z)}" onchange="S.karten[${i}].z=this.value;save()">
+      <textarea class="in" onchange="S.karten[${i}].x=this.value;save()">${esc(c.x)}</textarea></div>`).join('') +
+      `<button class="btn ghost" onclick="S.karten.push({t:'Neue Karte',z:'',x:''});save()">Karte hinzufügen</button>`;
+  } else {
+    h += S.karten.map(c => `<div class="card"><p class="kl">${esc(c.t)}</p><div class="h" style="margin-top:4px">${esc(c.z)}</div><p style="white-space:pre-line">${esc(c.x)}</p>${c.map ? `<p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.x.replace(/\n/g,' '))}" target="_blank" rel="noopener" style="color:var(--red2);font-weight:600">Route planen →</a></p>` : ''}</div>`).join('');
+  }
+  h += `</section><section class="sec"><h2 class="st h">Sponsoren</h2>`;
   if (CHEF){
     h += S.sponsoren.map((s, i) => `<div class="irow"><input class="in" placeholder="Sponsor ${i+1}" value="${esc(s)}" onchange="S.sponsoren[${i}]=this.value;save()"><button class="x" onclick="S.sponsoren.splice(${i},1);save()">×</button></div>`).join('') +
       `<button class="btn ghost" onclick="S.sponsoren.push('');save()">Sponsor hinzufügen</button><p class="note">Sponsoren erscheinen auf der Startseite und als Laufband auf dem Hallen-Bildschirm.</p>`;
   } else {
-    h += `<div class="spons">` + S.sponsoren.map(s => s ? `<div class="spon real">${esc(s)}</div>` : `<div class="spon">Ihr Logo hier<br><small>Sponsor werden</small></div>`).join('') + `</div>`;
+    h += `<div class="spons">` + S.sponsoren.map(s => s ? `<div class="spon real">${esc(s)}</div>` : `<div class="spon">Ihr Logo hier</div>`).join('') + `</div>`;
   }
-  h += `</section>`;
-
-  // Extras
-  h += `<section class="sec noprint"><h2 class="st h">Für die Halle</h2><div class="grid2">
-    <a class="card" href="#/tv"><div class="h">Hallen-Bildschirm</div><p>Große Live-Ansicht für Fernseher oder Beamer. Wechselt automatisch zwischen den Klassen.</p></a>
-    <a class="card" href="#/qr"><div class="h">QR-Code-Plakat</div><p>Zum Ausdrucken für den Eingang. Scannen und alles live auf dem Handy.</p></a></div></section>`;
+  h += `</section><section class="sec"><h2 class="st h">Für die Halle</h2>
+    <a class="lrow" href="#/tv"><b>Hallen-Bildschirm</b><span>Live-Ansicht für Fernseher oder Beamer</span></a>
+    <a class="lrow" href="#/qr"><b>QR-Code-Plakat</b><span>Zum Ausdrucken für den Eingang</span></a></section>`;
   return h;
 }
 
 function viewKlasse(k, tab){
-  const tabs = [['spielplan','Spielplan'],['tabelle','Tabelle'],['torschuetzen','Torschützen'],['torhueter','Torhüter'],['spieler','Spieler'],['sieger','Siegerehrung']];
-  if (CHEF) tabs.push(['teams','Teams & Zeiten']);
-  let h = tabsBar(k.id) + `<div class="pills">` + tabs.map(([id, l]) => `<a class="pill h ${tab===id?'on':''}" href="#/k/${k.id}/${id}">${l}</a>`).join('') + `</div>`;
-  if (k.beispiel && !CHEF) h += `<div class="demo"><b>Beispieldaten.</b> Teams, Ergebnisse und Torschützen sind erfunden.</div>`;
-  if (k.beispiel && CHEF && tab !== 'teams') h += `<div class="demo"><b>Beispieldaten.</b> Du löschst sie unter „Teams & Zeiten“.</div>`;
-  h += `<section class="sec" style="margin-top:22px"><h2 class="st h">${esc(k.name)}<span class="mut">${TAGE[k.tag]}${k.anpfiff ? ' · ab '+k.anpfiff+' Uhr' : ''}</span></h2>`;
-  const fn = {spielplan: vSpielplan, tabelle: vTabelle, torschuetzen: vTore, torhueter: vTW, spieler: vSpieler, sieger: vSieger, teams: vTeams}[tab] || vSpielplan;
-  return h + fn(k) + `</section>`;
+  const tabs = [['spiele','Spiele'],['tabelle','Tabelle'],['beste','Bestenliste'],['kader','Kader']];
+  if (CHEF) tabs.push(['teams','⚙ Teams & Zeiten']);
+  let h = tabsBar(k.id) + `<div class="seg">` + tabs.map(([id, l]) => `<a class="${tab===id?'on':''}" href="#/k/${k.id}/${id}">${l}</a>`).join('') + `</div>`;
+  const sp = spiele(k), f = sp.filter(g => g.e && g.e.st === 'fertig').length;
+  h += `<p class="metaline">${TAGE[k.tag]}${k.anpfiff ? ' · ab ' + k.anpfiff + ' Uhr' : ''}${sp.length ? ' · ' + f + ' von ' + sp.length + ' Spielen' : ''}${k.beispiel ? ' · <span style="color:var(--red2)">Beispieldaten</span>' : ''}</p>`;
+  const fn = {spiele: vSpielplan, tabelle: vTabelle, beste: vBest, kader: vKader, teams: vTeams}[tab] || vSpielplan;
+  return h + `<section style="margin-top:14px">` + fn(k) + `</section>`;
 }
 
+function gameCard(k, g){
+  const e = g.e, lv = e && e.st === 'live', done = e && e.st === 'fertig';
+  const hw = done && e.h > e.a, aw = done && e.a > e.h;
+  let h = `<div class="game ${lv?'is-live':''}">
+    <div class="gh"><span>Spiel ${g.nr}${g.zeit ? ' · ' + g.zeit + ' Uhr' : ''}</span>${lv ? `<span class="lv"><span class="dot"></span>LIVE ${minute(e,k)}'</span>` : done ? '<span>Beendet</span>' : ''}</div>
+    <div class="gr"><div class="tn l ${done ? (hw?'win':'lose') : ''}">${esc(tn(k,g.h))}</div>
+      <div class="score"><div class="box h">${e ? e.h : ''}</div><span class="colon">:</span><div class="box h">${e ? e.a : ''}</div></div>
+      <div class="tn ${done ? (aw?'win':'lose') : ''}">${esc(tn(k,g.a))}</div></div>`;
+  if (CHEF){
+    if (!e) h += `<div class="ctl" style="grid-template-columns:1fr"><button class="sm red wide" onclick="anpfiff('${k.id}','${g.key}')">▶ Anpfiff</button></div>`;
+    else h += `<div class="ctl"><div class="side">${torSel(k,g.h,g.key,'h')}<button class="sm" onclick="tor('${k.id}','${g.key}','h',-1)">−</button></div>
+        <div>${lv ? `<button class="sm red" onclick="abpfiff('${k.id}','${g.key}')">Abpfiff</button>` : `<button class="sm" onclick="wieder('${k.id}','${g.key}')">Ändern</button>`}</div>
+        <div class="side r"><button class="sm" onclick="tor('${k.id}','${g.key}','a',-1)">−</button>${torSel(k,g.a,g.key,'a')}</div></div>`;
+  }
+  return h + `</div>`;
+}
 function vSpielplan(k){
   const sp = spiele(k);
   if (!sp.length) return `<div class="demo">Noch keine Teams. ${CHEF ? 'Trage unter „Teams & Zeiten“ mindestens zwei Mannschaften ein.' : 'Die Teams werden bald bekannt gegeben.'}</div>`;
-  let h = '', r = 0;
-  sp.forEach(g => {
-    if (g.r !== r){ r = g.r; h += `<div class="round h">Runde ${r}</div>`; }
-    const e = g.e, lv = e && e.st === 'live', done = e && e.st === 'fertig';
-    const hw = done && e.h > e.a, aw = done && e.a > e.h;
-    h += `<div class="game ${lv?'is-live':''}">
-      <div class="gh"><span>Spiel ${g.nr}${g.zeit ? ' · ' + g.zeit + ' Uhr' : ''}</span>${lv ? `<span class="lv"><span class="dot"></span>LIVE ${minute(e,k)}'</span>` : done ? '<span>Beendet</span>' : ''}</div>
-      <div class="gr"><div class="tn l ${done ? (hw?'win':'lose') : ''}">${esc(tn(k,g.h))}</div>
-        <div class="score"><div class="box h">${e ? e.h : ''}</div><span class="colon">:</span><div class="box h">${e ? e.a : ''}</div></div>
-        <div class="tn ${done ? (aw?'win':'lose') : ''}">${esc(tn(k,g.a))}</div></div>`;
-    if (CHEF){
-      if (!e) h += `<div class="ctl" style="grid-template-columns:1fr"><button class="sm red wide" onclick="anpfiff('${k.id}','${g.key}')">▶ Anpfiff</button></div>`;
-      else {
-        h += `<div class="ctl"><div class="side">${torSel(k,g.h,g.key,'h')}<button class="sm" onclick="tor('${k.id}','${g.key}','h',-1)">−</button></div>
-          <div>${lv ? `<button class="sm red" onclick="abpfiff('${k.id}','${g.key}')">Abpfiff</button>` : `<button class="sm" onclick="wieder('${k.id}','${g.key}')">Ändern</button>`}</div>
-          <div class="side r"><button class="sm" onclick="tor('${k.id}','${g.key}','a',-1)">−</button>${torSel(k,g.a,g.key,'a')}</div></div>`;
-      }
-    }
-    h += `</div>`;
-  });
+  const done = sp.filter(g => g.e && g.e.st === 'fertig'), rest = sp.filter(g => !(g.e && g.e.st === 'fertig'));
+  let h = '';
+  if (done.length){
+    h += `<details class="fold" ${rest.length ? '' : 'open'}><summary>Beendete Spiele <span class="mut">${done.length}</span></summary>` +
+      (CHEF ? `<div style="padding:10px">${done.map(g => gameCard(k, g)).join('')}</div>` :
+      done.map(g => `<div class="crow"><span class="l ${g.e.h > g.e.a ? 'win' : 'lose'}">${esc(tn(k,g.h))}</span><b>${g.e.h}:${g.e.a}</b><span class="${g.e.a > g.e.h ? 'win' : 'lose'}">${esc(tn(k,g.a))}</span></div>`).join('')) + `</details>`;
+  }
+  if (rest.length) h += `<h3 class="round h">${rest.some(g => g.e) ? 'Jetzt & als Nächstes' : 'Kommende Spiele'}</h3>` + rest.map(g => gameCard(k, g)).join('');
+  else h += `<div class="demo">Alle Spiele sind beendet. <a href="#/k/${k.id}/beste" style="color:var(--red2)">Zur Siegerehrung →</a></div>`;
   return h;
 }
 function torSel(k, tid, key, side){
@@ -534,39 +600,31 @@ function vTabelle(k){
     T.map((r, i) => `<tr class="${i<3?'top3':''}"><td class="p">${i+1}</td><td class="t">${esc(r.t.name)}</td><td>${r.sp}</td><td>${r.s}</td><td>${r.u}</td><td>${r.n}</td><td>${r.tf}:${r.tg}</td><td>${r.tf-r.tg>0?'+':''}${r.tf-r.tg}</td><td class="pk">${r.pk}</td></tr>`).join('') +
     `</table></div><p class="note">Sieg 3 Punkte, Unentschieden 1 Punkt. Bei Gleichstand zählen Tordifferenz, dann erzielte Tore. Die Tabelle rechnet sich automatisch aus den Ergebnissen.</p>`;
 }
-function vTore(k){
-  const L = torschuetzen(k);
-  let h = L.length ? `<div class="best"><small>Bester Torschütze</small><div class="h">${esc(L[0].name)}</div><p class="mut">${L[0].n} Tore · ${esc(L[0].team)}</p></div>` : `<div class="demo">Noch keine Tore.</div>`;
-  if (CHEF){
-    h += `<div class="ed"><div class="fr"><select class="in" id="tsP">${k.teams.map(t => `<optgroup label="${esc(t.name)}">${(t.kader||[]).map(s => `<option value="${t.id}|${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn" onclick="torDirekt('${k.id}')">Tor eintragen</button></div></div>`;
-  }
-  h += L.map((r, i) => `<div class="rk"><div class="n">${i===0||L[i-1].n!==r.n ? i+1 : ''}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)}</span></div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',-1)">−</button>` : ''}<div class="v">${r.n}</div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',1)">+</button>` : ''}</div>`).join('');
-  return h;
+function rankList(rows, n, fmt){
+  const top = rows.slice(0, n), rest = rows.slice(n);
+  return top.map((r, i) => fmt(r, i)).join('') + (rest.length ? `<details class="more"><summary>Alle ${rows.length} anzeigen</summary>${rest.map((r, i) => fmt(r, i + n)).join('')}</details>` : '');
 }
-function vTW(k){
-  const L = torhueter(k);
-  if (!L.length) return `<div class="demo">Noch keine beendeten Spiele.</div>`;
-  return `<div class="best"><small>Bester Torhüter</small><div class="h">${esc(L[0].name)}</div><p class="mut">${L[0].q.toFixed(2).replace('.',',')} Gegentore pro Spiel · ${esc(L[0].team)}</p></div>` +
-    L.map((r, i) => `<div class="rk"><div class="n">${i+1}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)} · ${r.gt} Gegentore in ${r.sp} Spielen</span></div><div class="v">${r.q.toFixed(2).replace('.',',')}</div></div>`).join('') +
-    `<p class="note">Wird automatisch aus den Ergebnissen berechnet. Gewertet nach Gegentoren pro Spiel, weniger ist besser.</p>`;
-}
-function vSpieler(k){
-  return k.teams.map((t, ti) => {
-    const list = (t.kader||[]).map((s, si) => { const n = k.tore[t.id+'|'+s] || 0;
-      return CHEF ? `<div class="irow"><input class="in" value="${esc(s)}" onchange="renSpieler('${k.id}',${ti},${si},this.value)"><button class="x" onclick="delSpieler('${k.id}',${ti},${si})">×</button></div>`
-        : `<div class="it" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)"><span>${esc(s)}${s===t.tw?' <span class="mut">· Torwart</span>':''}</span><span class="mut">${n ? n+' '+(n===1?'Tor':'Tore') : ''}</span></div>`; }).join('');
-    return `<div class="card"><div class="h">${esc(t.name)}</div><div style="margin-top:8px">${list || '<p>Kader folgt</p>'}</div>${CHEF ? `<div class="irow" style="margin-top:6px"><input class="in" placeholder="Neuer Spieler" id="ns${ti}"><button class="x" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="addSpieler('${k.id}',${ti})">+</button></div>` : ''}</div>`;
-  }).join('') || `<div class="demo">Noch keine Teams.</div>`;
-}
-function vSieger(k){
+function vBest(k){
   const T = tabelle(k), L = torschuetzen(k), W = torhueter(k), done = fertigAlle(k);
   if (T.length < 2) return `<div class="demo">Noch keine Teams.</div>`;
   const p = i => T[i] ? esc(T[i].t.name) : '–';
-  return `${done ? '' : '<div class="demo"><b>Zwischenstand.</b> Die Siegerehrung steht fest, sobald alle Spiele beendet sind.</div>'}
-    <div class="podium" style="margin-top:18px"><div class="pd s"><div class="nm">${p(1)}</div><div class="blk h">2</div></div><div class="pd g"><div class="nm">${p(0)}</div><div class="blk h">1</div></div><div class="pd b"><div class="nm">${p(2)}</div><div class="blk h">3</div></div></div>
-    <div class="grid2" style="margin-top:18px">
-      <div class="best"><small>Bester Torschütze</small><div class="h" style="font-size:30px">${L[0] ? esc(L[0].name) : '–'}</div><p class="mut">${L[0] ? L[0].n + ' Tore · ' + esc(L[0].team) : ''}</p></div>
-      <div class="best"><small>Bester Torhüter</small><div class="h" style="font-size:30px">${W[0] ? esc(W[0].name) : '–'}</div><p class="mut">${W[0] ? W[0].q.toFixed(2).replace('.',',') + ' Gegentore pro Spiel' : ''}</p></div></div>`;
+  let h = `<h3 class="round h" style="margin-top:4px">${done ? 'Sieger' : 'Platzierung'}${done ? '' : ' <span class="tagx">Zwischenstand</span>'}</h3>
+    <div class="podium"><div class="pd s"><div class="nm">${p(1)}</div><div class="blk h">2</div></div><div class="pd g"><div class="nm">${p(0)}</div><div class="blk h">1</div></div><div class="pd b"><div class="nm">${p(2)}</div><div class="blk h">3</div></div></div>`;
+  h += `<h3 class="round h">Torschützen</h3>`;
+  if (CHEF) h += `<div class="ed"><div class="fr"><select class="in" id="tsP">${k.teams.map(t => `<optgroup label="${esc(t.name)}">${(t.kader||[]).map(s => `<option value="${t.id}|${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn" onclick="torDirekt('${k.id}')">Tor eintragen</button></div></div>`;
+  h += L.length ? rankList(L, CHEF ? 999 : 3, (r, i) => `<div class="rk ${i===0?'first':''}"><div class="n">${i===0||L[i-1].n!==r.n ? i+1 : ''}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)}</span></div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',-1)">−</button>` : ''}<div class="v">${r.n}</div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',1)">+</button>` : ''}</div>`) : `<p class="mut">Noch keine Tore.</p>`;
+  h += `<h3 class="round h">Torhüter</h3>`;
+  h += W.length ? rankList(W, 3, (r, i) => `<div class="rk ${i===0?'first':''}"><div class="n">${i+1}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)} · ${r.gt} ${r.gt===1?"Gegentor":"Gegentore"} in ${r.sp} ${r.sp===1?"Spiel":"Spielen"}</span></div><div class="v">${r.q.toFixed(2).replace('.',',')}</div></div>`) +
+    `<p class="note">Gegentore pro Spiel, weniger ist besser. Wird automatisch aus den Ergebnissen berechnet.</p>` : `<p class="mut">Noch keine beendeten Spiele.</p>`;
+  return h;
+}
+function vKader(k){
+  return k.teams.map((t, ti) => {
+    const list = (t.kader||[]).map((s, si) => { const n = k.tore[t.id+'|'+s] || 0;
+      return CHEF ? `<div class="irow"><input class="in" value="${esc(s)}" onchange="renSpieler('${k.id}',${ti},${si},this.value)"><button class="x" onclick="delSpieler('${k.id}',${ti},${si})">×</button></div>`
+        : `<div class="kr"><span>${esc(s)}${s===t.tw?' <span class="mut">· TW</span>':''}</span><span class="mut">${n ? n+' '+(n===1?'Tor':'Tore') : ''}</span></div>`; }).join('');
+    return `<details class="fold" ${CHEF ? 'open' : ''}><summary>${esc(t.name)} <span class="mut">${(t.kader||[]).length} Spieler</span></summary><div style="padding:4px 14px 12px">${list || '<p class="mut">Kader folgt</p>'}${CHEF ? `<div class="irow" style="margin-top:6px"><input class="in" placeholder="Neuer Spieler" id="ns${ti}"><button class="x" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="addSpieler('${k.id}',${ti})">+</button></div>` : ''}</div></details>`;
+  }).join('') || `<div class="demo">Noch keine Teams.</div>`;
 }
 function vTeams(k){
   const sp = spiele(k);
