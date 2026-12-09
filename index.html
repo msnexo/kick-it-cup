@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Kick It Cup 2027 · Live</title>
+<meta name="description" content="Kick It Cup 2027 – Jugend- und Herren-Hallenturnier in Nahe. Spielplan, Live-Ergebnisse, Tabellen, Torschützen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#151518;--card2:#1c1c20;--line:#2a2a30;--txt:#f4f4f5;--mut:#9a9aa3;--red:#e11d2a;--red2:#ff3b47;--gold:#f5c542;--silver:#c9ccd3;--bronze:#d08a4c;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:16px/1.45 Barlow,system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(800px 400px at 0% -10%,rgba(225,29,42,.28),transparent 60%);pointer-events:none;z-index:-1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.h{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.3px;line-height:1}
+.mut{color:var(--mut)}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;text-decoration:none}
+.brand b{color:var(--red)}
+.top .sp{flex:1}
+.ib{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--card)}
+.ib:active{transform:scale(.97)}
+.ib.red{background:var(--red);border-color:var(--red)}
+
+/* chef bar */
+.chef{background:#fff;color:#0b0b0c;margin:14px 0 0;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chef .h{font-size:20px}
+.chef p{flex:1;min-width:160px;font-size:14px}
+.chef button{background:#0b0b0c;color:#fff;padding:9px 14px;font-family:"Barlow Condensed";font-style:italic;font-weight:800;text-transform:uppercase}
+.demo{margin-top:14px;border:1px dashed #4a4a52;padding:10px 12px;font-size:14px;color:var(--mut)}
+.demo b{color:var(--red2)}
+
+/* hero */
+.hero{padding:26px 0 8px;position:relative}
+.crown{width:64px;height:40px;display:block;margin-bottom:6px}
+.title{font-size:clamp(54px,15vw,92px);line-height:.88;font-weight:900}
+.title b{color:var(--red)}
+.slash{position:absolute;right:-6px;top:40px;width:120px;height:10px;background:var(--red);transform:rotate(-24deg)}
+.date{display:inline-block;margin:14px 0 0 -6px;background:var(--red);padding:8px 26px 8px 22px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);font-size:clamp(30px,8vw,44px)}
+.sub{margin-top:16px;font-size:20px}
+.club{letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--mut);margin-top:4px}
+
+/* tabs */
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);margin-top:22px;padding:0 2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:6px 0 10px;position:relative;text-align:left;color:var(--mut);text-decoration:none}
+.tab small{display:block;font-size:12px;letter-spacing:2px;font-weight:600}
+.tab span{font-size:24px}
+.tab.on{color:var(--txt)}
+.tab.on small{color:var(--red2)}
+.tab.on::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-2px;height:3px;background:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.pill{border:1px solid var(--line);background:var(--card);padding:9px 14px;font-size:18px;text-decoration:none}
+.pill.on{background:var(--red);border-color:var(--red)}
+
+/* sections */
+.sec{margin-top:30px}
+.st{display:flex;align-items:center;gap:12px;font-size:30px;margin-bottom:14px}
+.st::before{content:"";width:12px;height:30px;background:var(--red);transform:skewX(-14deg);flex:none}
+.st .mut{font-family:Barlow;font-style:normal;font-weight:500;font-size:15px;text-transform:none;margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:14px 16px;margin-bottom:10px;display:block;text-decoration:none}
+.card .h{font-size:26px}
+.card p{color:var(--mut);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+
+/* live box */
+.live{background:linear-gradient(135deg,#1d0b0d,#151518 60%);border:1px solid #4a1a1f;padding:16px;margin-top:22px;position:relative;overflow:hidden}
+.live .lbl{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:1.5px;font-weight:700;color:var(--red2)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 0 rgba(255,59,71,.7);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,59,71,0)}100%{box-shadow:0 0 0 0 rgba(255,59,71,0)}}
+.live .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:10px}
+.live .tm{font-size:22px;font-weight:700;line-height:1.15}
+.live .tm.r{text-align:right}
+.live .sc{font-size:54px;white-space:nowrap}
+.live .meta{margin-top:8px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.next{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:15px;color:var(--mut)}
+.next b{color:var(--txt)}
+
+/* games */
+.round{font-size:24px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.round::before{content:"";width:9px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.game{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+.game.is-live{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.gh{display:flex;justify-content:space-between;font-size:13px;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
+.gh .lv{color:var(--red2);font-weight:700;display:flex;align-items:center;gap:6px}
+.gr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:8px}
+.gr .tn{font-weight:600;font-size:18px;line-height:1.2}
+.gr .tn.l{text-align:right}
+.score{display:flex;align-items:center;gap:6px}
+.box{width:46px;height:46px;border:1px solid #3a3a42;background:#0d0d0f;display:grid;place-items:center;font-size:30px}
+.colon{color:var(--red2);font-weight:800;font-size:22px}
+.win{color:var(--txt)}
+.lose{color:var(--mut)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:10px;align-items:center}
+.ctl .side{display:flex;gap:6px}
+.ctl .side.r{justify-content:flex-end}
+.sm{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px}
+.sm.red{background:var(--red);border-color:var(--red)}
+.sm.wide{width:100%}
+select.sm{max-width:130px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;letter-spacing:1.4px;color:var(--mut);text-align:center;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:600}
+td{text-align:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+td.t,th.t{text-align:left}
+td.p{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:20px;color:var(--red2);width:30px}
+td.pk{font-weight:800;font-size:17px}
+tr.top3 td.t{font-weight:700}
+.tbl{background:var(--card);border:1px solid var(--line);padding:4px 12px}
+
+/* rank list */
+.best{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:16px;margin-bottom:12px}
+.best small{color:var(--red2);font-family:"Barlow Condensed";font-style:italic;font-weight:800;letter-spacing:1px;font-size:17px;text-transform:uppercase}
+.best .h{font-size:38px;margin-top:4px}
+.rk{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px}
+.rk .n{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:26px;color:var(--red2);width:26px}
+.rk .who{flex:1;line-height:1.2}
+.rk .who b{display:block;font-size:18px;font-weight:600}
+.rk .who span{color:var(--mut);font-size:14px}
+.rk .v{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:32px}
+
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin-top:6px}
+.pd{text-align:center}
+.pd .nm{font-weight:700;font-size:15px;line-height:1.2;min-height:38px;display:flex;align-items:flex-end;justify-content:center;padding:0 4px}
+.pd .blk{margin-top:8px;display:grid;place-items:center;font-size:42px;color:#0b0b0c}
+.pd.g .blk{height:120px;background:var(--gold)}
+.pd.s .blk{height:90px;background:var(--silver)}
+.pd.b .blk{height:70px;background:var(--bronze)}
+
+/* forms */
+.f{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.l{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.in{width:100%;height:46px;background:#0d0d0f;border:1px solid #3a3a42;padding:0 12px;font-size:17px}
+textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+.irow{display:grid;grid-template-columns:1fr 46px;gap:8px;margin-bottom:8px}
+.irow3{display:grid;grid-template-columns:1fr 110px 46px;gap:8px}
+.x{height:46px;border:1px solid #3a3a42;background:#0d0d0f;color:var(--red2);font-weight:800}
+.btn{height:46px;padding:0 18px;background:var(--red);font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:20px;text-transform:uppercase}
+.btn.ghost{background:transparent;border:1px solid #3a3a42;color:var(--red2);font-size:18px;text-align:left}
+.note{color:var(--mut);font-size:14px;margin-top:8px}
+.ed{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px;margin-bottom:12px}
+
+/* menu */
+.menu .it{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.menu .it:last-child{border-bottom:0}
+.menu .it b{font-weight:600}
+.menu .it span{display:block;color:var(--mut);font-size:14px}
+.menu .pr{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:22px;white-space:nowrap}
+.mg{font-size:22px;margin:16px 0 4px;color:var(--red2)}
+
+/* sponsors */
+.spons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.spon{border:1px dashed #3a3a42;height:74px;display:grid;place-items:center;color:var(--mut);font-weight:600;text-align:center;padding:8px;background:#101012}
+.spon.real{border-style:solid;color:var(--txt);font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase}
+
+.foot{margin:40px 0 30px;color:var(--mut);font-size:13px;text-align:center}
+.foot a{color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .in-box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px;width:100%;max-width:340px}
+.modal .h{font-size:28px;margin-bottom:10px}
+.pin{letter-spacing:12px;text-align:center;font-size:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;font-weight:600;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+
+/* TV */
+.tv{position:fixed;inset:0;background:#070708;z-index:40;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vw 2.6vw;gap:1.6vw}
+.tv .hd{display:flex;align-items:center;gap:2vw}
+.tv .hd .title{font-size:5vw}
+.tv .hd .cls{font-size:3.2vw;background:var(--red);padding:.4vw 1.6vw;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+.tv .hd .clock{margin-left:auto;font-size:4vw}
+.tv .bd{display:grid;grid-template-columns:1.1fr 1fr;gap:2vw;min-height:0}
+.tv .pane{background:#111114;border:1px solid var(--line);padding:1.6vw;overflow:hidden}
+.tv .pane .st{font-size:2.4vw}
+.tv .pane .st::before{height:2.4vw;width:1vw}
+.tv .bigl{font-size:1.4vw}
+.tv .bigrow{display:grid;grid-template-columns:1fr auto 1fr;gap:1.4vw;align-items:center;margin:1vw 0}
+.tv .bigrow .tm{font-size:2.6vw;font-weight:700;line-height:1.1}
+.tv .bigrow .tm.r{text-align:right}
+.tv .bigrow .sc{font-size:7vw}
+.tv .nx{display:flex;justify-content:space-between;font-size:1.7vw;padding:.7vw 0;border-bottom:1px solid var(--line)}
+.tv table{font-size:1.7vw}
+.tv th{font-size:1.1vw}
+.tv td{padding:.8vw .4vw}
+.tv td.p{font-size:2.2vw}
+.tv td.pk{font-size:2.2vw}
+.tv .ft{display:flex;align-items:center;gap:2vw;font-size:1.6vw;color:var(--mut);overflow:hidden;white-space:nowrap}
+.tv .ft b{color:var(--txt)}
+.tv .close{position:absolute;top:10px;right:10px;opacity:.35}
+
+/* QR */
+.qr{text-align:center;padding:30px 0}
+.qr img{width:min(320px,80vw);height:auto;background:#fff;padding:14px;margin:20px auto;display:block}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,.top,.chef,.demo,.noprint,.foot{display:none!important}
+  .qr .title b,.qr .date{color:#fff}
+  .qr .date{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qr .title,.qr .sub,.qr p{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand h" href="#/"><svg width="26" height="18" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 L8 6 L22 20 L32 4 L42 20 L56 6 L60 34 Z" fill="none" stroke="#e11d2a" stroke-width="5" stroke-linejoin="round"/></svg>KICK <b>IT</b> CUP</a>
+  <span class="sp"></span>
+  <button class="ib" id="bShare" aria-label="Teilen">Teilen</button>
+  <button class="ib" id="bChef">Chef</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="tv" class="tv hidden"></div>
+
+<script>
+/* ============ Daten ============ */
+const KEY = 'kickitcup-demo-v1';
+const TAGE = {Fr:'Freitag', Sa:'Samstag', So:'Sonntag'};
+const TAG_ORDER = ['Fr','Sa','So'];
+const uid = () => Math.random().toString(36).slice(2, 8);
+
+function team(name, tw, kader){ return {id: uid(), name, tw, kader}; }
+
+function demoState(){
+  const klassen = [
+    {name:'Ü40', tag:'Fr', anpfiff:'18:00', min:12, pause:3, teams:[
+      team('SG Nahe Oldies','Uwe P.',['Thomas R.','Uwe P.','Michael K.','Jens H.','Frank S.']),
+      team('Alte Herren Kisdorf','Ralf B.',['Stefan M.','Ralf B.','Andreas W.','Dirk L.']),
+      team('Ü40 Itzstedt','Olaf N.',['Olaf N.','Sven D.','Kai T.','Holger F.']),
+      team('Traditionself Sülfeld','Bernd K.',['Bernd K.','Matthias G.','Carsten J.','Peter H.'])]},
+    {name:'G-Jugend', tag:'Sa', anpfiff:'09:00', min:8, pause:2, teams:[
+      team('Nahe Minis','Emil',['Emil','Paul','Ben','Noah']),
+      team('Kleine Löwen','Finn',['Finn','Leon','Elias','Mats']),
+      team('Bambini Stars','Theo',['Theo','Jonas','Anton','Luis']),
+      team('Mini-Kicker','Oskar',['Oskar','Henry','Karl','Felix'])]},
+    {name:'E2-Jugend', tag:'Sa', anpfiff:'10:30', min:10, pause:2, teams:[
+      team('JSG Nahe','Lasse',['Lasse','Mika','Tim','Ole','Janne']),
+      team('Ballkünstler','Jannis',['Jannis','Moritz','Linus','Erik']),
+      team('Torjäger 2016','Malte',['Malte','Bennet','Levi','Fiete']),
+      team('SV Talente','Piet',['Piet','Hannes','Juri','Nils'])]},
+    {name:'E1-Jugend', tag:'Sa', anpfiff:'12:30', min:10, pause:2, teams:[
+      team('FC Nahe Kicker','Max T.',['Luca B.','Max T.','Finn R.','Jan P.']),
+      team('Jugendstern Bad','Leo M.',['Leo M.','Simon K.','Aaron D.']),
+      team('SV Adler Jugend','Noah F.',['Mehmet A.','Noah F.','David S.']),
+      team('Blitz Kickers','Paul H.',['Paul H.','Ole W.','Tom B.']),
+      team('TSG Wiesenfeld','Erik L.',['Tim S.','Erik L.','Jakob N.']),
+      team('Rasenflitzer','Ben W.',['Jonas K.','Ben W.','Lukas G.'])]},
+    {name:'Herren', tag:'Sa', anpfiff:'16:00', min:12, pause:3, teams:[
+      team('SV Nahe I','Marco D.',['Marco D.','Kevin S.','Dennis F.','Patrick O.','Nico H.']),
+      team('Hallenhelden','Tobias W.',['Tobias W.','Florian M.','Sascha R.','Robin K.']),
+      team('FC Segeberg Land','Christian B.',['Christian B.','Marvin T.','Julian E.','Philipp A.']),
+      team('Kickers Alstertal','Daniel V.',['Daniel V.','Yannick P.','Lars G.','Timo N.']),
+      team('Union Henstedt','Sebastian L.',['Sebastian L.','Benjamin Z.','Mirko H.','Jan-Erik S.'])]},
+    {name:'F-Jugend', tag:'So', anpfiff:'10:00', min:8, pause:2, teams:[
+      team('Nahe Füchse','Joris',['Joris','Bastian','Till','Lio']),
+      team('Kleine Adler','Matti',['Matti','Ruben','Carl','Jonte']),
+      team('Fußballzwerge','Ida',['Ida','Lenny','Vincent','Frieda']),
+      team('Wirbelwinde','Hugo',['Hugo','Arne','Lennart','Mio'])]},
+    {name:'B-Jugend', tag:'So', anpfiff:'13:00', min:12, pause:3, teams:[
+      team('JSG Nahe/Itzstedt','Kerem',['Kerem','Luis','Max','Can','Jonah']),
+      team('U17 Kaltenkirchen','Tjark',['Tjark','Emil','Hendrik','Bjarne']),
+      team('Sportfreunde Nord','Malik',['Malik','Fynn','Jasper','Theo']),
+      team('TuS Hallenkönige','Lennox',['Lennox','Ben','Mattis','Joel'])]},
+  ].map(k => ({id: uid(), erg:{}, tore:{}, beispiel:true, ...k}));
+
+  // Beispiel-Ergebnisse: in jeder Klasse die ersten Spiele fertig
+  const rnd = (s => () => (s = (s*9301+49297)%233280)/233280)(7);
+  klassen.forEach((k, ki) => {
+    const sp = spiele(k);
+    const fertig = ki === 3 ? 12 : Math.floor(sp.length * (ki < 3 ? 1 : ki === 4 ? .4 : 0));
+    sp.slice(0, fertig).forEach(g => {
+      const h = Math.floor(rnd()*5), a = Math.floor(rnd()*4);
+      k.erg[g.key] = {h, a, st:'fertig'};
+      verteileTore(k, g.h, h, rnd); verteileTore(k, g.a, a, rnd);
+    });
+    if (ki === 3) { const g = sp[12]; k.erg[g.key] = {h:1, a:1, st:'live', t: Date.now() - 6*60000}; verteileTore(k,g.h,1,rnd); verteileTore(k,g.a,1,rnd); }
+  });
+
+  return {
+    v:1,
+    info:{datum:'22.–24.01.2027', untertitel:'Das Jugend- & Herren-Hallenturnier', verein:'Förderverein der Fußballjugend in Nahe e.V.'},
+    karten:[
+      {t:'Termin', z:'22.–24.01.2027', x:'Freitag Ü40, Samstag G-, E2-, E1-Jugend und Herren, Sonntag F- und B-Jugend.'},
+      {t:'Ort', z:'Sporthalle', x:'Segeberger Straße 90\n23866 Nahe', map:true},
+      {t:'Aftershow Party', z:'Freitag & Samstag', x:'Mit DJ und Disco.'},
+    ],
+    essenText:'Beim Turnier gibt es Essen und Trinken.',
+    essen:[
+      {g:'Getränke', items:[
+        {n:'Softgetränke', p:'1,50', z:'0,3 l'},{n:'Stilles Wasser / Mineralwasser', p:'1,00', z:'0,5 l'},
+        {n:'Apfelschorle', p:'1,50', z:'0,5 l'},{n:'Capri-Sonne', p:'1,00', z:''},
+        {n:'Kaffee', p:'1,50', z:'0,3 l'},{n:'Powerade', p:'2,00', z:'Flasche'}]},
+      {g:'Speisen', items:[
+        {n:'Pommes', p:'2,50', z:''},{n:'Banane', p:'0,50', z:''},{n:'Apfel', p:'0,50', z:''},
+        {n:'Naschi-Tüte', p:'3,00', z:'100 g'},{n:'Wurst im Brötchen', p:'3,00', z:'Thüringer und Schinken'},
+        {n:'Nacken im Brötchen', p:'4,00', z:''}]},
+    ],
+    sponsoren:['','','',''],
+    klassen,
+  };
+}
+function verteileTore(k, teamId, n, rnd){
+  const t = k.teams.find(x => x.id === teamId); if (!t || !t.kader.length) return;
+  for (let i=0;i<n;i++){ const s = t.kader[Math.floor(rnd()*t.kader.length)]; const key = teamId+'|'+s; k.tore[key] = (k.tore[key]||0)+1; }
+}
+
+let S;
+function load(){ try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){} if (!S || !S.klassen) { S = demoState(); save(false); } }
+function save(rerender = true){ localStorage.setItem(KEY, JSON.stringify(S)); if (rerender) render(); }
+let CHEF = sessionStorage.getItem('kic-chef') === '1';
+const PIN = '1234';
+
+/* ============ Logik ============ */
+function spiele(k){
+  const ids = k.teams.filter(t => t.name.trim()).map(t => t.id);
+  if (ids.length < 2) return [];
+  const arr = ids.slice(); if (arr.length % 2) arr.push(null);
+  const n = arr.length, out = [];
+  for (let r = 0; r < n-1; r++){
+    for (let i = 0; i < n/2; i++){
+      let h = arr[i], a = arr[n-1-i];
+      if (h && a){ if (r % 2 && i === 0) [h,a] = [a,h]; out.push({r:r+1, h, a, key:h+'_'+a}); }
+    }
+    arr.splice(1, 0, arr.pop());
+  }
+  const [hh, mm] = (k.anpfiff||'').split(':').map(Number);
+  out.forEach((g, i) => {
+    g.nr = i+1;
+    if (!isNaN(hh) && k.anpfiff){ const m = hh*60 + mm + i*(Number(k.min||0)+Number(k.pause||0)); g.zeit = String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+    g.e = k.erg[g.key] || null;
+  });
+  return out;
+}
+function tabelle(k){
+  const T = {}; k.teams.filter(t => t.name.trim()).forEach(t => T[t.id] = {t, sp:0,s:0,u:0,n:0,tf:0,tg:0,pk:0});
+  spiele(k).forEach(g => {
+    if (!g.e || g.e.st !== 'fertig') return;
+    const H = T[g.h], A = T[g.a]; if (!H || !A) return;
+    H.sp++; A.sp++; H.tf += g.e.h; H.tg += g.e.a; A.tf += g.e.a; A.tg += g.e.h;
+    if (g.e.h > g.e.a){ H.s++; A.n++; H.pk += 3; } else if (g.e.h < g.e.a){ A.s++; H.n++; A.pk += 3; } else { H.u++; A.u++; H.pk++; A.pk++; }
+  });
+  return Object.values(T).sort((a,b) => b.pk-a.pk || (b.tf-b.tg)-(a.tf-a.tg) || b.tf-a.tf || a.t.name.localeCompare(b.t.name));
+}
+function torschuetzen(k){
+  return Object.entries(k.tore).filter(([,n]) => n > 0).map(([key, n]) => {
+    const [tid, ...rest] = key.split('|'); const t = k.teams.find(x => x.id === tid);
+    return t ? {key, name: rest.join('|'), team: t.name, n} : null;
+  }).filter(Boolean).sort((a,b) => b.n-a.n || a.name.localeCompare(b.name));
+}
+function torhueter(k){
+  const R = {}; k.teams.forEach(t => R[t.id] = {name: t.tw || ('Torwart ' + t.name), team: t.name, sp:0, gt:0});
+  spiele(k).forEach(g => { if (!g.e || g.e.st !== 'fertig') return; R[g.h].sp++; R[g.a].sp++; R[g.h].gt += g.e.a; R[g.a].gt += g.e.h; });
+  return Object.values(R).filter(r => r.sp > 0).map(r => ({...r, q: r.gt/r.sp})).sort((a,b) => a.q-b.q || b.sp-a.sp);
+}
+const tn = (k, id) => (k.teams.find(t => t.id === id) || {}).name || '?';
+const fertigAlle = k => { const s = spiele(k); return s.length && s.every(g => g.e && g.e.st === 'fertig'); };
+function liveInfo(){
+  const ks = [...S.klassen].sort((a,b) => TAG_ORDER.indexOf(a.tag) - TAG_ORDER.indexOf(b.tag));
+  for (const k of ks){ const g = spiele(k).find(g => g.e && g.e.st === 'live'); if (g){ const nx = spiele(k).find(x => !x.e && x.nr > g.nr); return {k, g, nx}; } }
+  for (const k of ks){ const g = spiele(k).find(g => !g.e); if (g){ const nx = spiele(k).find(x => !x.e && x.nr > g.nr); return {k, g:null, nx:g, nx2:nx}; } }
+  return null;
+}
+const minute = (e, k) => e && e.t ? Math.min(Number(k.min)||99, Math.max(1, Math.ceil((Date.now()-e.t)/60000))) : '';
+
+/* ============ Hilfen ============ */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s, r=document) => r.querySelector(s);
+function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+const crown = '<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34 L8 6 L22 20 L32 4 L42 20 L56 6 L60 34 Z" fill="none" stroke="#e11d2a" stroke-width="4.5" stroke-linejoin="round"/></svg>';
+
+/* ============ Ansichten ============ */
+function route(){ const h = location.hash.replace(/^#\/?/, '').split('/'); return {p: h[0] || 'start', id: h[1], tab: h[2] || 'spielplan'}; }
+
+function render(){
+  const R = route();
+  $('#bChef').textContent = CHEF ? 'Chef ✓' : 'Chef';
+  $('#bChef').classList.toggle('red', CHEF);
+  if (R.p === 'tv'){ openTV(); return; } else closeTV();
+  let h = '';
+  if (CHEF) h += `<div class="chef"><span class="h">Chef-Ansicht</span><p>Änderungen sind sofort sichtbar. Tippe auf Felder, um sie zu ändern.</p><button onclick="setChef(false)">Besucher-Ansicht</button></div>`;
+  if (R.p === 'qr') h += viewQR();
+  else if (R.p === 'k'){ const k = S.klassen.find(x => x.id === R.id); h += k ? viewKlasse(k, R.tab) : viewStart(); }
+  else h += viewStart();
+  h += `<div class="foot noprint">Kick It Cup 2027 · ${esc(S.info.verein)}<br>Demo von <a href="https://msnexo.de" target="_blank" rel="noopener">MS Nexo</a></div>`;
+  $('#app').innerHTML = h;
+  const on = $('.tab.on'); if (on && on.parentNode) on.parentNode.scrollLeft = on.offsetLeft - 60;
+}
+
+function hero(){
+  return `<section class="hero">${crown}<span class="slash"></span>
+    <h1 class="title h">KICK <b>IT</b> CUP</h1>
+    <div class="date h">${esc(S.info.datum)}</div>
+    <div class="sub h">${esc(S.info.untertitel)}</div>
+    <div class="club">${esc(S.info.verein)}</div></section>`;
+}
+function tabsBar(cur){
+  const ks = [...S.klassen].sort((a,b) => TAG_ORDER.indexOf(a.tag) - TAG_ORDER.indexOf(b.tag));
+  return `<nav class="tabs"><a class="tab h ${!cur?'on':''}" href="#/"><small>&nbsp;</small><span>Start</span></a>` +
+    ks.map(k => `<a class="tab h ${cur===k.id?'on':''}" href="#/k/${k.id}"><small>${k.tag.toUpperCase()}</small><span>${esc(k.name)}</span></a>`).join('') + `</nav>`;
+}
+function liveBox(){
+  const L = liveInfo(); if (!L) return '';
+  const {k, g, nx} = L;
+  if (g){
+    return `<a class="live" href="#/k/${k.id}" style="display:block;text-decoration:none">
+      <div class="lbl"><span class="dot"></span>LIVE · ${esc(k.name)} · Spiel ${g.nr}</div>
+      <div class="row"><div class="tm r">${esc(tn(k,g.h))}</div><div class="sc h">${g.e.h} : ${g.e.a}</div><div class="tm">${esc(tn(k,g.a))}</div></div>
+      <div class="meta"><span>${minute(g.e,k)}. Minute von ${k.min}</span><span>${TAGE[k.tag]} · Sporthalle Nahe</span></div>
+      ${nx ? `<div class="next">Danach${nx.zeit?' um '+nx.zeit:''}: <b>${esc(tn(k,nx.h))} – ${esc(tn(k,nx.a))}</b></div>` : ''}</a>`;
+  }
+  return `<a class="live" href="#/k/${k.id}" style="display:block;text-decoration:none">
+    <div class="lbl" style="color:var(--mut)">NÄCHSTES SPIEL · ${esc(k.name)}</div>
+    <div class="row"><div class="tm r">${esc(tn(k,nx.h))}</div><div class="sc h">${nx.zeit || '–:–'}</div><div class="tm">${esc(tn(k,nx.a))}</div></div>
+    <div class="meta"><span>${TAGE[k.tag]} · Spiel ${nx.nr}</span></div></a>`;
+}
+
+function viewStart(){
+  let h = hero() + tabsBar(null);
+  if (!CHEF) h += `<div class="demo"><b>Demo.</b> Teams, Ergebnisse und Torschützen sind Beispieldaten. Termin, Ort und Speisekarte sind echt.</div>`;
+  h += liveBox();
+  // Spieltage
+  TAG_ORDER.forEach(tag => {
+    const ks = S.klassen.filter(k => k.tag === tag); if (!ks.length) return;
+    h += `<section class="sec"><h2 class="st h">${TAGE[tag]}</h2>` + ks.map(k => {
+      const sp = spiele(k), f = sp.filter(g => g.e && g.e.st === 'fertig').length, lv = sp.some(g => g.e && g.e.st === 'live');
+      const sub = k.teams.length < 2 ? 'Teams folgen' : `${k.teams.length} Teams · ${f} von ${sp.length} Spielen${k.anpfiff ? ' · ab ' + k.anpfiff + ' Uhr' : ''}`;
+      return `<a class="card" href="#/k/${k.id}"><div class="h">${esc(k.name)}${lv ? ' <span style="color:var(--red2);font-size:16px;vertical-align:middle">● LIVE</span>' : ''}</div><p>${sub}</p></a>`;
+    }).join('') + `</section>`;
+  });
+  if (CHEF) h += `<button class="btn ghost" style="width:100%;margin-top:4px" onclick="neueKlasse()">+ Altersklasse hinzufügen</button>`;
+
+  // Infos
+  h += `<section class="sec"><h2 class="st h">Das Turnier</h2>`;
+  if (CHEF){
+    h += S.karten.map((c, i) => `<div class="ed f">
+      <div class="irow"><input class="in" value="${esc(c.t)}" onchange="S.karten[${i}].t=this.value;save()"><button class="x" onclick="S.karten.splice(${i},1);save()">×</button></div>
+      <input class="in" value="${esc(c.z)}" onchange="S.karten[${i}].z=this.value;save()">
+      <textarea class="in" onchange="S.karten[${i}].x=this.value;save()">${esc(c.x)}</textarea></div>`).join('') +
+      `<button class="btn ghost" onclick="S.karten.push({t:'Neue Karte',z:'',x:''});save()">Karte hinzufügen</button>`;
+  } else {
+    h += `<div class="grid2">` + S.karten.map(c => `<div class="card"><p style="color:var(--red2);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px">${esc(c.t)}</p><div class="h" style="margin-top:4px">${esc(c.z)}</div><p style="white-space:pre-line">${esc(c.x)}</p>${c.map ? `<p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.x.replace(/\n/g,' '))}" target="_blank" rel="noopener" style="color:var(--red2);font-weight:600">Route planen →</a></p>` : ''}</div>`).join('') + `</div>`;
+  }
+  h += `</section>`;
+
+  // Essen
+  h += `<section class="sec"><h2 class="st h">Essen & Trinken</h2>`;
+  if (CHEF){
+    h += `<input class="in" value="${esc(S.essenText)}" onchange="S.essenText=this.value;save()" style="margin-bottom:12px">` +
+      S.essen.map((g, gi) => `<div class="ed">
+        <div class="irow"><input class="in" value="${esc(g.g)}" onchange="S.essen[${gi}].g=this.value;save()"><button class="x" onclick="if(confirmDel())S.essen.splice(${gi},1),save()">×</button></div>` +
+        g.items.map((it, ii) => `<div style="border-top:1px dotted var(--line);padding-top:8px;margin-top:8px"><div class="irow3"><input class="in" value="${esc(it.n)}" onchange="S.essen[${gi}].items[${ii}].n=this.value;save()"><input class="in" value="${esc(it.p)} €" onchange="S.essen[${gi}].items[${ii}].p=this.value.replace(/\\s*€/,'').trim();save()"><button class="x" onclick="S.essen[${gi}].items.splice(${ii},1);save()">×</button></div>
+          <input class="in" style="margin-top:8px" placeholder="Zusatz, z. B. 0,3 l" value="${esc(it.z)}" onchange="S.essen[${gi}].items[${ii}].z=this.value;save()"></div>`).join('') +
+        `<div class="irow3" style="margin-top:12px"><input class="in" placeholder="Neu: Name" id="nn${gi}"><input class="in" placeholder="Preis" id="np${gi}"><button class="x" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="addItem(${gi})">+</button></div></div>`).join('') +
+      `<button class="btn ghost" onclick="S.essen.push({g:'Neue Gruppe',items:[]});save()">Gruppe hinzufügen</button>`;
+  } else {
+    h += `<p class="mut" style="margin-bottom:6px">${esc(S.essenText)}</p><div class="grid2">` + S.essen.map(g => `<div class="card menu"><div class="mg h">${esc(g.g)}</div>` +
+      g.items.map(it => `<div class="it"><div><b>${esc(it.n)}</b>${it.z ? `<span>${esc(it.z)}</span>` : ''}</div><div class="pr">${esc(it.p)} €</div></div>`).join('') + `</div>`).join('') + `</div>`;
+  }
+  h += `</section>`;
+
+  // Sponsoren
+  h += `<section class="sec"><h2 class="st h">Unsere Sponsoren</h2>`;
+  if (CHEF){
+    h += S.sponsoren.map((s, i) => `<div class="irow"><input class="in" placeholder="Sponsor ${i+1}" value="${esc(s)}" onchange="S.sponsoren[${i}]=this.value;save()"><button class="x" onclick="S.sponsoren.splice(${i},1);save()">×</button></div>`).join('') +
+      `<button class="btn ghost" onclick="S.sponsoren.push('');save()">Sponsor hinzufügen</button><p class="note">Sponsoren erscheinen auf der Startseite und als Laufband auf dem Hallen-Bildschirm.</p>`;
+  } else {
+    h += `<div class="spons">` + S.sponsoren.map(s => s ? `<div class="spon real">${esc(s)}</div>` : `<div class="spon">Ihr Logo hier<br><small>Sponsor werden</small></div>`).join('') + `</div>`;
+  }
+  h += `</section>`;
+
+  // Extras
+  h += `<section class="sec noprint"><h2 class="st h">Für die Halle</h2><div class="grid2">
+    <a class="card" href="#/tv"><div class="h">Hallen-Bildschirm</div><p>Große Live-Ansicht für Fernseher oder Beamer. Wechselt automatisch zwischen den Klassen.</p></a>
+    <a class="card" href="#/qr"><div class="h">QR-Code-Plakat</div><p>Zum Ausdrucken für den Eingang. Scannen und alles live auf dem Handy.</p></a></div></section>`;
+  return h;
+}
+
+function viewKlasse(k, tab){
+  const tabs = [['spielplan','Spielplan'],['tabelle','Tabelle'],['torschuetzen','Torschützen'],['torhueter','Torhüter'],['spieler','Spieler'],['sieger','Siegerehrung']];
+  if (CHEF) tabs.push(['teams','Teams & Zeiten']);
+  let h = tabsBar(k.id) + `<div class="pills">` + tabs.map(([id, l]) => `<a class="pill h ${tab===id?'on':''}" href="#/k/${k.id}/${id}">${l}</a>`).join('') + `</div>`;
+  if (k.beispiel && !CHEF) h += `<div class="demo"><b>Beispieldaten.</b> Teams, Ergebnisse und Torschützen sind erfunden.</div>`;
+  if (k.beispiel && CHEF && tab !== 'teams') h += `<div class="demo"><b>Beispieldaten.</b> Du löschst sie unter „Teams & Zeiten“.</div>`;
+  h += `<section class="sec" style="margin-top:22px"><h2 class="st h">${esc(k.name)}<span class="mut">${TAGE[k.tag]}${k.anpfiff ? ' · ab '+k.anpfiff+' Uhr' : ''}</span></h2>`;
+  const fn = {spielplan: vSpielplan, tabelle: vTabelle, torschuetzen: vTore, torhueter: vTW, spieler: vSpieler, sieger: vSieger, teams: vTeams}[tab] || vSpielplan;
+  return h + fn(k) + `</section>`;
+}
+
+function vSpielplan(k){
+  const sp = spiele(k);
+  if (!sp.length) return `<div class="demo">Noch keine Teams. ${CHEF ? 'Trage unter „Teams & Zeiten“ mindestens zwei Mannschaften ein.' : 'Die Teams werden bald bekannt gegeben.'}</div>`;
+  let h = '', r = 0;
+  sp.forEach(g => {
+    if (g.r !== r){ r = g.r; h += `<div class="round h">Runde ${r}</div>`; }
+    const e = g.e, lv = e && e.st === 'live', done = e && e.st === 'fertig';
+    const hw = done && e.h > e.a, aw = done && e.a > e.h;
+    h += `<div class="game ${lv?'is-live':''}">
+      <div class="gh"><span>Spiel ${g.nr}${g.zeit ? ' · ' + g.zeit + ' Uhr' : ''}</span>${lv ? `<span class="lv"><span class="dot"></span>LIVE ${minute(e,k)}'</span>` : done ? '<span>Beendet</span>' : ''}</div>
+      <div class="gr"><div class="tn l ${done ? (hw?'win':'lose') : ''}">${esc(tn(k,g.h))}</div>
+        <div class="score"><div class="box h">${e ? e.h : ''}</div><span class="colon">:</span><div class="box h">${e ? e.a : ''}</div></div>
+        <div class="tn ${done ? (aw?'win':'lose') : ''}">${esc(tn(k,g.a))}</div></div>`;
+    if (CHEF){
+      if (!e) h += `<div class="ctl" style="grid-template-columns:1fr"><button class="sm red wide" onclick="anpfiff('${k.id}','${g.key}')">▶ Anpfiff</button></div>`;
+      else {
+        h += `<div class="ctl"><div class="side">${torSel(k,g.h,g.key,'h')}<button class="sm" onclick="tor('${k.id}','${g.key}','h',-1)">−</button></div>
+          <div>${lv ? `<button class="sm red" onclick="abpfiff('${k.id}','${g.key}')">Abpfiff</button>` : `<button class="sm" onclick="wieder('${k.id}','${g.key}')">Ändern</button>`}</div>
+          <div class="side r"><button class="sm" onclick="tor('${k.id}','${g.key}','a',-1)">−</button>${torSel(k,g.a,g.key,'a')}</div></div>`;
+      }
+    }
+    h += `</div>`;
+  });
+  return h;
+}
+function torSel(k, tid, key, side){
+  const t = k.teams.find(x => x.id === tid);
+  return `<select class="sm" onchange="torMit('${k.id}','${key}','${side}',this.value);this.value=''"><option value="">+ Tor</option>${(t.kader||[]).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}<option value="__">ohne Namen</option></select>`;
+}
+function vTabelle(k){
+  const T = tabelle(k); if (!T.length) return `<div class="demo">Noch keine Teams.</div>`;
+  return `<div class="tbl"><table><tr><th></th><th class="t">TEAM</th><th>SP</th><th>S</th><th>U</th><th>N</th><th>TORE</th><th>DIFF</th><th>PKT</th></tr>` +
+    T.map((r, i) => `<tr class="${i<3?'top3':''}"><td class="p">${i+1}</td><td class="t">${esc(r.t.name)}</td><td>${r.sp}</td><td>${r.s}</td><td>${r.u}</td><td>${r.n}</td><td>${r.tf}:${r.tg}</td><td>${r.tf-r.tg>0?'+':''}${r.tf-r.tg}</td><td class="pk">${r.pk}</td></tr>`).join('') +
+    `</table></div><p class="note">Sieg 3 Punkte, Unentschieden 1 Punkt. Bei Gleichstand zählen Tordifferenz, dann erzielte Tore. Die Tabelle rechnet sich automatisch aus den Ergebnissen.</p>`;
+}
+function vTore(k){
+  const L = torschuetzen(k);
+  let h = L.length ? `<div class="best"><small>Bester Torschütze</small><div class="h">${esc(L[0].name)}</div><p class="mut">${L[0].n} Tore · ${esc(L[0].team)}</p></div>` : `<div class="demo">Noch keine Tore.</div>`;
+  if (CHEF){
+    h += `<div class="ed"><div class="fr"><select class="in" id="tsP">${k.teams.map(t => `<optgroup label="${esc(t.name)}">${(t.kader||[]).map(s => `<option value="${t.id}|${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn" onclick="torDirekt('${k.id}')">Tor eintragen</button></div></div>`;
+  }
+  h += L.map((r, i) => `<div class="rk"><div class="n">${i===0||L[i-1].n!==r.n ? i+1 : ''}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)}</span></div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',-1)">−</button>` : ''}<div class="v">${r.n}</div>${CHEF ? `<button class="sm" onclick="tsAdd('${k.id}','${esc(r.key)}',1)">+</button>` : ''}</div>`).join('');
+  return h;
+}
+function vTW(k){
+  const L = torhueter(k);
+  if (!L.length) return `<div class="demo">Noch keine beendeten Spiele.</div>`;
+  return `<div class="best"><small>Bester Torhüter</small><div class="h">${esc(L[0].name)}</div><p class="mut">${L[0].q.toFixed(2).replace('.',',')} Gegentore pro Spiel · ${esc(L[0].team)}</p></div>` +
+    L.map((r, i) => `<div class="rk"><div class="n">${i+1}</div><div class="who"><b>${esc(r.name)}</b><span>${esc(r.team)} · ${r.gt} Gegentore in ${r.sp} Spielen</span></div><div class="v">${r.q.toFixed(2).replace('.',',')}</div></div>`).join('') +
+    `<p class="note">Wird automatisch aus den Ergebnissen berechnet. Gewertet nach Gegentoren pro Spiel, weniger ist besser.</p>`;
+}
+function vSpieler(k){
+  return k.teams.map((t, ti) => {
+    const list = (t.kader||[]).map((s, si) => { const n = k.tore[t.id+'|'+s] || 0;
+      return CHEF ? `<div class="irow"><input class="in" value="${esc(s)}" onchange="renSpieler('${k.id}',${ti},${si},this.value)"><button class="x" onclick="delSpieler('${k.id}',${ti},${si})">×</button></div>`
+        : `<div class="it" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)"><span>${esc(s)}${s===t.tw?' <span class="mut">· Torwart</span>':''}</span><span class="mut">${n ? n+' '+(n===1?'Tor':'Tore') : ''}</span></div>`; }).join('');
+    return `<div class="card"><div class="h">${esc(t.name)}</div><div style="margin-top:8px">${list || '<p>Kader folgt</p>'}</div>${CHEF ? `<div class="irow" style="margin-top:6px"><input class="in" placeholder="Neuer Spieler" id="ns${ti}"><button class="x" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="addSpieler('${k.id}',${ti})">+</button></div>` : ''}</div>`;
+  }).join('') || `<div class="demo">Noch keine Teams.</div>`;
+}
+function vSieger(k){
+  const T = tabelle(k), L = torschuetzen(k), W = torhueter(k), done = fertigAlle(k);
+  if (T.length < 2) return `<div class="demo">Noch keine Teams.</div>`;
+  const p = i => T[i] ? esc(T[i].t.name) : '–';
+  return `${done ? '' : '<div class="demo"><b>Zwischenstand.</b> Die Siegerehrung steht fest, sobald alle Spiele beendet sind.</div>'}
+    <div class="podium" style="margin-top:18px"><div class="pd s"><div class="nm">${p(1)}</div><div class="blk h">2</div></div><div class="pd g"><div class="nm">${p(0)}</div><div class="blk h">1</div></div><div class="pd b"><div class="nm">${p(2)}</div><div class="blk h">3</div></div></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="best"><small>Bester Torschütze</small><div class="h" style="font-size:30px">${L[0] ? esc(L[0].name) : '–'}</div><p class="mut">${L[0] ? L[0].n + ' Tore · ' + esc(L[0].team) : ''}</p></div>
+      <div class="best"><small>Bester Torhüter</small><div class="h" style="font-size:30px">${W[0] ? esc(W[0].name) : '–'}</div><p class="mut">${W[0] ? W[0].q.toFixed(2).replace('.',',') + ' Gegentore pro Spiel' : ''}</p></div></div>`;
+}
+function vTeams(k){
+  const sp = spiele(k);
+  return `<div class="f">
+    <h3 class="round h" style="margin-top:0">Klasse</h3>
+    <div class="fr"><div><label class="l">Name</label><input class="in" value="${esc(k.name)}" onchange="K('${k.id}').name=this.value;save()"></div>
+      <div><label class="l">Tag</label><select class="in" onchange="K('${k.id}').tag=this.value;save()">${TAG_ORDER.map(t => `<option value="${t}" ${k.tag===t?'selected':''}>${TAGE[t]}</option>`).join('')}</select></div></div>
+    <h3 class="round h">Teams</h3>
+    ${k.teams.map((t, i) => `<div class="ed" style="margin:0"><div class="irow" style="margin:0"><input class="in" value="${esc(t.name)}" onchange="K('${k.id}').teams[${i}].name=this.value;save()"><button class="x" onclick="delTeam('${k.id}',${i})">×</button></div>
+      <label class="l" style="margin-top:8px">Torwart</label><select class="in" onchange="K('${k.id}').teams[${i}].tw=this.value;save()"><option value="">–</option>${(t.kader||[]).map(s => `<option ${s===t.tw?'selected':''}>${esc(s)}</option>`).join('')}</select></div>`).join('')}
+    <div class="fr"><input class="in" placeholder="Neues Team" id="nt"><button class="btn" onclick="addTeam('${k.id}')">Team hinzufügen</button></div>
+    <p class="note">Jedes Team spielt gegen alle anderen. Bei ${k.teams.length} Teams sind das ${Math.max(0,k.teams.length-1)} Spiele pro Team, insgesamt ${sp.length} Spiele. Spieler trägst du unter „Spieler“ ein.</p>
+    <h3 class="round h">Zeitplan</h3>
+    <div class="fr"><div><label class="l">Anpfiff (leer = Zeiten folgen)</label><input class="in" type="time" value="${esc(k.anpfiff)}" onchange="K('${k.id}').anpfiff=this.value;save()"></div>
+      <div><label class="l">Minuten pro Spiel</label><input class="in" type="number" min="1" value="${esc(k.min)}" onchange="K('${k.id}').min=+this.value;save()"></div></div>
+    <div class="fr"><div><label class="l">Pause (Min.)</label><input class="in" type="number" min="0" value="${esc(k.pause)}" onchange="K('${k.id}').pause=+this.value;save()"></div>
+      <div><label class="l">Ende ca.</label><div class="in" style="display:flex;align-items:center;color:var(--mut)">${endeCa(k, sp)}</div></div></div>
+    <h3 class="round h">Aufräumen</h3>
+    ${k.beispiel ? `<button class="btn ghost" onclick="beispielWeg('${k.id}')">Beispieldaten entfernen</button>` : ''}
+    <button class="btn ghost" onclick="if(confirmDel())K('${k.id}').erg={},K('${k.id}').tore={},save()">Ergebnisse und Tore löschen</button>
+    <button class="btn ghost" onclick="if(confirmDel()){S.klassen=S.klassen.filter(x=>x.id!=='${k.id}');location.hash='#/';save()}">Klasse löschen</button>
+    <button class="btn ghost" onclick="if(confirm('Ganze Demo auf Anfang zurücksetzen?')){localStorage.removeItem(KEY);load();location.hash='#/';render()}">Demo zurücksetzen</button>
+  </div>`;
+}
+function endeCa(k, sp){
+  if (!k.anpfiff || !sp.length) return '–';
+  const [h, m] = k.anpfiff.split(':').map(Number); const e = h*60 + m + sp.length*(Number(k.min)+Number(k.pause)) - Number(k.pause);
+  return String(Math.floor(e/60)%24).padStart(2,'0') + ':' + String(e%60).padStart(2,'0') + ' Uhr';
+}
+
+function viewQR(){
+  const url = location.href.split('#')[0];
+  return `<div class="qr">${crown.replace('class="crown"','class="crown" style="margin:0 auto"')}
+    <h1 class="title h">KICK <b>IT</b> CUP</h1><div class="date h" style="margin-left:0">${esc(S.info.datum)}</div>
+    <p class="sub h" style="margin-top:22px">Spielplan · Live-Ergebnisse · Tabellen</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=${encodeURIComponent(url)}" alt="QR-Code zur Turnier-Seite">
+    <p class="sub h">Scannen &amp; live dabei sein</p><p class="mut" style="margin-top:6px">${esc(url)}</p>
+    <div class="noprint" style="margin-top:24px;display:flex;gap:10px;justify-content:center"><button class="btn" onclick="print()">Plakat drucken</button><a class="btn ghost" href="#/" style="display:inline-grid;place-items:center;text-decoration:none">Zurück</a></div></div>`;
+}
+
+/* ============ Hallen-Bildschirm ============ */
+let tvTimer = null, tvIdx = 0, tvTick = 0;
+function openTV(){
+  const el = $('#tv'); el.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  drawTV(); if (!tvTimer) tvTimer = setInterval(() => { tvTick++; if (tvTick % 3 === 0) tvIdx++; drawTV(); }, 5000);
+}
+function closeTV(){ $('#tv').classList.add('hidden'); document.body.style.overflow = ''; clearInterval(tvTimer); tvTimer = null; }
+function drawTV(){
+  const L = liveInfo();
+  const ks = S.klassen.filter(k => k.teams.length >= 2);
+  const focus = L ? L.k : ks[0];
+  const tabK = tvIdx % 2 === 0 || !ks.length ? focus : ks[tvIdx % ks.length];
+  const now = new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+  let left = '';
+  if (L){
+    const g = L.g || L.nx, k = L.k;
+    left += `<h2 class="st h">${L.g ? '<span class="dot" style="margin-right:.6vw"></span>Live' : 'Nächstes Spiel'}</h2><div class="bigl mut">${esc(k.name)} · Spiel ${g.nr}${L.g ? ' · ' + minute(g.e,k) + '. Minute' : g.zeit ? ' · ' + g.zeit + ' Uhr' : ''}</div>
+      <div class="bigrow"><div class="tm r">${esc(tn(k,g.h))}</div><div class="sc h">${L.g ? g.e.h + ':' + g.e.a : 'vs'}</div><div class="tm">${esc(tn(k,g.a))}</div></div>
+      <h2 class="st h" style="margin-top:1.6vw">Als Nächstes</h2>` +
+      spiele(k).filter(x => !x.e && x.nr > g.nr).slice(0, 4).map(x => `<div class="nx"><span>${esc(tn(k,x.h))} – ${esc(tn(k,x.a))}</span><span class="mut">${x.zeit || 'Sp. ' + x.nr}</span></div>`).join('');
+  }
+  const T = tabK ? tabelle(tabK) : [];
+  const right = tabK ? `<h2 class="st h">Tabelle ${esc(tabK.name)}</h2><table><tr><th></th><th class="t">TEAM</th><th>SP</th><th>TORE</th><th>PKT</th></tr>${T.map((r, i) => `<tr><td class="p">${i+1}</td><td class="t">${esc(r.t.name)}</td><td>${r.sp}</td><td>${r.tf}:${r.tg}</td><td class="pk">${r.pk}</td></tr>`).join('')}</table>` : '';
+  const sp = S.sponsoren.filter(Boolean);
+  $('#tv').innerHTML = `<button class="ib close" onclick="location.hash='#/'">Schließen</button>
+    <div class="hd">${crown.replace('class="crown"','style="width:5vw;height:3.2vw"')}<div class="title h">KICK <b>IT</b> CUP</div>${focus ? `<div class="cls h">${esc(focus.name)}</div>` : ''}<div class="clock h">${now}</div></div>
+    <div class="bd"><div class="pane">${left}</div><div class="pane">${right}</div></div>
+    <div class="ft"><b>Danke an unsere Sponsoren:</b> ${sp.length ? sp.map(esc).join(' · ') : 'Ihr Logo hier – Sponsor werden beim Förderverein'} <span style="margin-left:auto">Live aufs Handy: QR-Code am Eingang</span></div>`;
+}
+
+/* ============ Aktionen ============ */
+const K = id => S.klassen.find(k => k.id === id);
+function setChef(on){ CHEF = on; sessionStorage.setItem('kic-chef', on ? '1' : ''); render(); }
+function askPin(){
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="in-box"><div class="h">Chef-Ansicht</div><p class="mut" style="margin-bottom:12px">PIN eingeben. In der Demo: 1234</p><input class="in pin" inputmode="numeric" maxlength="6" autofocus><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1">Öffnen</button><button class="btn ghost">Abbrechen</button></div></div>`;
+  document.body.appendChild(m);
+  const inp = $('input', m), go = () => { if (inp.value === PIN){ m.remove(); setChef(true); toast('Chef-Ansicht aktiv'); } else { inp.value = ''; inp.style.borderColor = 'var(--red)'; } };
+  $('.btn', m).onclick = go; $('.btn.ghost', m).onclick = () => m.remove(); inp.onkeydown = e => e.key === 'Enter' && go(); setTimeout(() => inp.focus(), 50);
+}
+$('#bChef').onclick = () => CHEF ? setChef(false) : askPin();
+$('#bShare').onclick = async () => {
+  const url = location.href.split('#')[0];
+  if (navigator.share) { try { await navigator.share({title:'Kick It Cup 2027', text:'Spielplan und Live-Ergebnisse vom Kick It Cup', url}); } catch(e){} }
+  else { try { await navigator.clipboard.writeText(url); toast('Link kopiert'); } catch(e){ toast(url); } }
+};
+function confirmDel(){ return confirm('Wirklich löschen?'); }
+function anpfiff(kid, key){ K(kid).erg[key] = {h:0, a:0, st:'live', t:Date.now()}; save(); }
+function abpfiff(kid, key){ K(kid).erg[key].st = 'fertig'; save(); toast('Ergebnis gespeichert, Tabelle aktualisiert'); }
+function wieder(kid, key){ K(kid).erg[key].st = 'live'; save(); }
+function tor(kid, key, side, d){ const e = K(kid).erg[key]; e[side] = Math.max(0, e[side] + d); save(); }
+function torMit(kid, key, side, name){
+  if (!name) return; const k = K(kid), e = k.erg[key]; e[side]++;
+  if (name !== '__'){ const tid = key.split('_')[side === 'h' ? 0 : 1]; const t = tid + '|' + name; k.tore[t] = (k.tore[t]||0) + 1; toast('Tor: ' + name); }
+  save();
+}
+function torDirekt(kid){ const v = $('#tsP').value; if (!v) return; const k = K(kid); k.tore[v] = (k.tore[v]||0) + 1; save(); }
+function tsAdd(kid, key, d){ const k = K(kid); k.tore[key] = Math.max(0, (k.tore[key]||0) + d); save(); }
+function addTeam(kid){ const v = $('#nt').value.trim(); if (!v) return; K(kid).teams.push(team(v, '', [])); save(); }
+function delTeam(kid, i){ if (!confirm('Team löschen? Seine Ergebnisse und Spieler werden entfernt.')) return; const k = K(kid), t = k.teams[i];
+  k.teams.splice(i, 1); Object.keys(k.erg).forEach(x => x.includes(t.id) && delete k.erg[x]); Object.keys(k.tore).forEach(x => x.startsWith(t.id) && delete k.tore[x]); save(); }
+function addSpieler(kid, ti){ const v = $('#ns'+ti).value.trim(); if (!v) return; K(kid).teams[ti].kader.push(v); save(); }
+function delSpieler(kid, ti, si){ K(kid).teams[ti].kader.splice(si, 1); save(); }
+function renSpieler(kid, ti, si, v){ const k = K(kid), t = k.teams[ti], old = t.kader[si]; t.kader[si] = v;
+  if (k.tore[t.id+'|'+old]){ k.tore[t.id+'|'+v] = k.tore[t.id+'|'+old]; delete k.tore[t.id+'|'+old]; } if (t.tw === old) t.tw = v; save(); }
+function addItem(gi){ const n = $('#nn'+gi).value.trim(), p = $('#np'+gi).value.replace(/\s*€/,'').trim(); if (!n) return; S.essen[gi].items.push({n, p, z:''}); save(); }
+function beispielWeg(kid){ if (!confirm('Alle Beispiel-Teams, Ergebnisse und Torschützen dieser Klasse löschen?')) return; const k = K(kid); k.teams = []; k.erg = {}; k.tore = {}; k.beispiel = false; save(); }
+function neueKlasse(){ const k = {id:uid(), name:'Neue Klasse', tag:'Sa', anpfiff:'', min:10, pause:2, teams:[], erg:{}, tore:{}, beispiel:false}; S.klassen.push(k); save(false); location.hash = '#/k/' + k.id + '/teams'; }
+
+window.addEventListener('hashchange', () => { render(); if (route().p !== 'tv') scrollTo(0, 0); });
+window.addEventListener('storage', e => { if (e.key === KEY){ load(); render(); } });
+setInterval(() => { if (route().p !== 'tv' && document.querySelector('.dot') && !document.activeElement.matches('input,select,textarea')) render(); }, 30000);
+load(); render();
+</script>
+</body>
+</html>
