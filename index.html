@@ -220,6 +220,21 @@ body.p-start .top .brand{visibility:hidden}
 .bnav svg{width:24px;height:24px}
 .bnav a.on{color:var(--txt)}
 .bnav a.on svg{color:var(--red2)}
+.bnav a.food{color:#fff}
+.bnav a.food svg{width:36px;height:36px;margin-top:-10px;padding:6px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(225,29,42,.25),0 0 18px rgba(255,59,71,.75);animation:foodglow 1.8s ease-in-out infinite}
+.bnav a.food.on svg{color:#fff;animation:none;box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 22px rgba(255,59,71,.9)}
+.bnav a.food span{color:var(--red2);font-weight:800}
+@keyframes foodglow{0%,100%{box-shadow:0 0 0 3px rgba(225,29,42,.25),0 0 12px rgba(255,59,71,.55)}50%{box-shadow:0 0 0 6px rgba(225,29,42,.15),0 0 26px rgba(255,59,71,1)}}
+.foodcta{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:14px 16px;text-decoration:none;color:var(--txt);background:linear-gradient(135deg,rgba(225,29,42,.28),rgba(225,29,42,.08));border:1.5px solid var(--red);border-radius:4px;animation:foodcard 2.2s ease-in-out infinite;position:relative;overflow:hidden}
+.foodcta::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+.foodcta .fi{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.foodcta .fi svg{width:26px;height:26px;color:#fff}
+.foodcta .ft{flex:1;min-width:0}.foodcta b{display:block;font-size:22px;letter-spacing:.5px;text-transform:uppercase}
+.foodcta .ft span{font-size:14px;color:#f1c9cc}
+.foodcta .fa{font-size:24px;color:var(--red2);font-weight:800}
+@keyframes foodcard{0%,100%{box-shadow:0 0 0 0 rgba(255,59,71,0)}50%{box-shadow:0 0 22px 2px rgba(255,59,71,.55)}}
+@keyframes shine{0%,60%{left:-80px}100%{left:110%}}
+@media(prefers-reduced-motion:reduce){.foodcta,.foodcta::after,.bnav a.food svg{animation:none}}
 .hero2{display:flex;align-items:center;gap:14px;padding:18px 0 2px}
 .crown2{width:46px;height:30px;flex:none}
 .hero2 .title{font-size:44px}
@@ -499,7 +514,7 @@ function render(){
   $('#app').innerHTML = h;
   const act = R.p === 'k' ? 'spiele' : ['essen','infos'].includes(R.p) ? R.p : 'start';
   $('#bnav').innerHTML = [['start','Live'],['spiele','Spiele'],['essen','Essen'],['infos','Infos']]
-    .map(([id, l]) => `<a href="#/${id === 'start' ? '' : id}" class="${act === id ? 'on' : ''}">${ICON[id]}<span>${l}</span></a>`).join('');
+    .map(([id, l]) => `<a href="#/${id === 'start' ? '' : id}" class="${act === id ? 'on' : ''}${id === 'essen' ? ' food' : ''}">${ICON[id]}<span>${l}</span></a>`).join('');
   $('#bnav').classList.toggle('hidden', R.p === 'qr');
   const on = $('.tab.on'); if (on && on.parentNode) on.parentNode.scrollLeft = on.offsetLeft - 60;
 }
@@ -529,11 +544,20 @@ function chip(k){
   return `<a class="chip ${lv ? 'lv' : ''}" href="#/k/${k.id}">${lv ? '<i class="ldot"></i>' : ''}${esc(k.name)}${done ? '<span class="ok">✓</span>' : ''}</a>`;
 }
 
+function foodCta(){
+  const all = S.essen.flatMap(g => g.items), sp = (S.essen.find(g => /speise|essen/i.test(g.g)) || S.essen[0] || {items:[]}).items;
+  if (!all.length) return '';
+  const min = Math.min(...all.map(i => parseFloat(String(i.p).replace(',', '.')) || 99));
+  const pr = i => parseFloat(String(i.p).replace(',', '.')) || 0;
+  const names = [...sp].sort((a, b) => pr(b) - pr(a)).filter(i => pr(i) >= 2).slice(0, 3).map(i => i.n.replace(/ im Brötchen/, '')).join(', ') || sp.slice(0, 3).map(i => i.n).join(', ');
+  return `<a class="foodcta" href="#/essen"><span class="fi">${ICON.essen}</span><div class="ft"><b class="h">Hunger? Essen &amp; Trinken</b><span>${esc(names)} · ab ${min.toFixed(2).replace('.', ',')} €</span></div><span class="fa">→</span></a>`;
+}
 function viewLive(){
   let h = `<section class="hero2">${crown.replace('class="crown"','class="crown2"')}<div><h1 class="title h">KICK <b>IT</b> CUP</h1>
     <div class="meta2"><span class="date2 h">${esc(S.info.datum)}</span><span>Sporthalle Nahe</span></div></div></section>`;
   if (!CHEF) h += `<p class="demo1"><b>Demo</b> · Teams und Ergebnisse sind Beispiele</p>`;
   h += liveBox();
+  h += foodCta();
   h += `<section class="sec"><h2 class="st s h">Spieltage</h2>` + TAG_ORDER.map(tag => {
     const ks = S.klassen.filter(k => k.tag === tag); if (!ks.length) return '';
     return `<div class="dayrow"><div class="dl h">${TAGE[tag]}</div><div class="chips">${ks.map(chip).join('')}</div></div>`;
