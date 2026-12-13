@@ -803,12 +803,12 @@ function beispielWeg(kid){ if (!confirm('Alle Beispiel-Teams, Ergebnisse und Tor
 function neueKlasse(){ const k = {id:uid(), name:'Neue Klasse', tag:'Sa', anpfiff:'', min:10, pause:2, teams:[], erg:{}, tore:{}, beispiel:false}; S.klassen.push(k); save(false); location.hash = '#/k/' + k.id + '/teams'; }
 
 window.addEventListener('hashchange', () => { render(); if (route().p !== 'tv') scrollTo(0, 0); });
-document.body.classList.add('boost'); setTimeout(() => document.body.classList.remove('boost'), 10000);
+function boostFood(){ if (boostFood.done) return; boostFood.done = 1; document.body.classList.add('boost'); setTimeout(() => document.body.classList.remove('boost'), 10000); }
 window.addEventListener('storage', e => { if (e.key === KEY){ load(); render(); } });
 setInterval(() => { if (route().p !== 'tv' && document.querySelector('.dot') && !document.activeElement.matches('input,select,textarea')) render(); }, 30000);
 load(); render(); chefLink();
 (function(){ const sp = $('#splash'); $('.sp-date', sp).textContent = S.info.datum;
-  const end = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
+  const end = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); boostFood(); };
   if (route().p === 'tv'){ sp.remove(); return; }
   sp.onclick = end; setTimeout(end, 2600); })();
 </script>
