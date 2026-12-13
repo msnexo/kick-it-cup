@@ -292,6 +292,16 @@ a.live{display:block;text-decoration:none;margin-top:16px}
 .spl{flex:none;font-size:10px;font-weight:800;letter-spacing:2px;color:var(--red2);writing-mode:horizontal-tb;border-right:1px solid var(--line);padding-right:12px}
 .spn{flex:1;min-width:0;text-align:center;font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spn.in{animation:spIn .6s cubic-bezier(.2,.9,.3,1.1) both}.spn.out{animation:spOut .4s ease-in both}
+.slogo{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#111;border-radius:8px;padding:5px 12px 5px 6px;height:38px;max-width:100%;vertical-align:middle;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.slogo svg{width:28px;height:28px;flex:none}
+.slogo .sw{display:flex;flex-direction:column;line-height:1;text-align:left;min-width:0}
+.slogo b{font-size:19px;font-weight:800;font-style:normal;color:var(--c);letter-spacing:.3px;white-space:nowrap;text-transform:none}
+.slogo small{font-family:Barlow,sans-serif;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:1.6px;color:#555;margin:2px 0 0;white-space:nowrap}
+.slogo.big{height:58px;padding:8px 16px 8px 10px;gap:12px}.slogo.big svg{width:40px;height:40px}.slogo.big b{font-size:24px}.slogo.big small{font-size:10px}
+.slogo.plain{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:20px;text-transform:uppercase;padding:5px 14px}
+.spon.lg{height:96px;background:#16161a}
+.spn{display:flex;align-items:center;justify-content:center;gap:8px}
+.spn small.bsp{font-size:9px;letter-spacing:1.2px}
 .spn small{font-family:Barlow;font-style:normal;font-weight:600;font-size:11px;letter-spacing:1px;color:var(--mut);margin-left:8px;vertical-align:middle}
 @keyframes spIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
 @keyframes spOut{to{transform:translateX(-60px);opacity:0}}
@@ -658,7 +668,7 @@ function viewInfos(){
     h += S.sponsoren.map((s, i) => `<div class="irow"><input class="in" placeholder="Sponsor ${i+1}" value="${esc(s)}" onchange="S.sponsoren[${i}]=this.value;save()"><button class="x" onclick="S.sponsoren.splice(${i},1);save()">×</button></div>`).join('') +
       `<button class="btn ghost" onclick="S.sponsoren.push('');save()">Sponsor hinzufügen</button><p class="note">Sponsoren erscheinen auf der Startseite und als Laufband auf dem Hallen-Bildschirm.</p>`;
   } else {
-    h += `<div class="spons">` + S.sponsoren.map(s => s ? `<div class="spon real">${esc(s)}</div>` : `<div class="spon">Ihr Logo hier</div>`).join('') + `</div>`;
+    { const sl = spList(); h += `<div class="spons">` + (sl.demo ? sl.l.map(x => `<div class="spon real lg">${logoHtml(x, true)}</div>`).join('') : S.sponsoren.map(s => s ? `<div class="spon real">${esc(s)}</div>` : `<div class="spon">Ihr Logo hier</div>`).join('')) + `</div>` + (sl.demo ? '<p class="note">Beispiel-Sponsoren für die Demo. Hier erscheinen später die echten Logos.</p>' : ''); }
   }
   h += `</section><section class="sec"><h2 class="st h">Für die Halle</h2>
     <a class="lrow" href="#/tv"><b>Hallen-Bildschirm</b><span>Live-Ansicht für Fernseher oder Beamer</span></a>
@@ -857,12 +867,18 @@ function neueKlasse(){ const k = {id:uid(), name:'Neue Klasse', tag:'Sa', anpfif
 
 window.addEventListener('hashchange', () => { render(); if (route().p !== 'tv') scrollTo(0, 0); });
 /* Sponsoren-Band: immer ein Sponsor, dann der nächste */
-const DEMO_SP = ['Autohaus Musterhof', 'Bäckerei Kornfeld', 'Sport-Shop am Markt', 'Getränkehandel Nahe'];
+const DEMO_SP = [
+  {n:'Autohaus Musterhof', w1:'MUSTERHOF', w2:'AUTOHAUS · SERVICE', c:'#1d4ed8', f:'"Barlow Condensed"', i:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1d4ed8"/><path d="M11 28l3-7c.6-1.4 1.9-2 3.3-2h13.4c1.4 0 2.7.6 3.3 2l3 7v5h-3.5a3 3 0 0 1-6 0h-9a3 3 0 0 1-6 0H11z" fill="#fff"/><path d="M16 24.5l2-3.5h12l2 3.5z" fill="#1d4ed8"/></svg>'},
+  {n:'Bäckerei Kornfeld', w1:'Kornfeld', w2:'BÄCKEREI SEIT 1962', c:'#a16207', f:'Georgia,serif', i:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/><path d="M24 38V14" stroke="#a16207" stroke-width="2.5" stroke-linecap="round"/><g fill="#a16207"><ellipse cx="20" cy="17" rx="3" ry="5" transform="rotate(-25 20 17)"/><ellipse cx="28" cy="17" rx="3" ry="5" transform="rotate(25 28 17)"/><ellipse cx="20" cy="24" rx="3" ry="5" transform="rotate(-25 20 24)"/><ellipse cx="28" cy="24" rx="3" ry="5" transform="rotate(25 28 24)"/><ellipse cx="20" cy="31" rx="3" ry="5" transform="rotate(-25 20 31)"/><ellipse cx="28" cy="31" rx="3" ry="5" transform="rotate(25 28 31)"/></g></svg>'},
+  {n:'Sport-Shop am Markt', w1:'SPORT-SHOP', w2:'AM MARKT', c:'#15803d', f:'"Barlow Condensed"', i:'<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#15803d"/><circle cx="24" cy="24" r="13" fill="#fff"/><path d="M24 15l5 3.6-1.9 5.9h-6.2L19 18.6zM24 15v-4M29 18.6l4-1.6M27.1 24.5l3 3.4M20.9 24.5l-3 3.4M19 18.6l-4-1.6" fill="#15803d" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/></svg>'},
+  {n:'Getränkehandel Nahe', w1:'GETRÄNKE', w2:'HANDEL NAHE', c:'#0e7490', f:'Barlow', i:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0e7490"/><path d="M21 9h6v6c0 1.5 3 3 3 6v16a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V21c0-3 3-4.5 3-6z" fill="#fff"/><rect x="18" y="25" width="12" height="6" fill="#67e8f9"/></svg>'}];
+function logoHtml(sp, big){ if (typeof sp === 'string') return `<span class="slogo plain">${esc(sp)}</span>`;
+  return `<span class="slogo ${big ? 'big' : ''}" style="--c:${sp.c}">${sp.i}<span class="sw"><b style="font-family:${sp.f}">${esc(sp.w1)}</b><small>${esc(sp.w2)}</small></span></span>`; }
 let spI = -1;
 function spList(){ const l = (S.sponsoren || []).map(x => String(x || '').trim()).filter(Boolean); return l.length ? {l, demo:false} : {l:DEMO_SP, demo:true}; }
 function spNext(){ const el = $('#spn'), pr = $('#spp'); if (!el) return; const {l, demo} = spList(); spI = (spI + 1) % l.length;
-  const show = () => { el.innerHTML = esc(l[spI]) + (demo ? '<small>BEISPIEL</small>' : ''); el.classList.remove('out'); el.classList.add('in'); pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); };
-  if (el.textContent){ el.classList.remove('in'); el.classList.add('out'); setTimeout(show, 380); } else show(); }
+  const show = () => { el.innerHTML = logoHtml(l[spI]) + (demo ? '<small class="bsp">BEISPIEL</small>' : ''); el.classList.remove('out'); el.classList.add('in'); pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); };
+  if (el.innerHTML){ el.classList.remove('in'); el.classList.add('out'); setTimeout(show, 380); } else show(); }
 setTimeout(() => { spNext(); setInterval(spNext, 4000); }, 0);
 function boostFood(){ if (boostFood.done) return; boostFood.done = 1; document.body.classList.add('boost'); setTimeout(() => document.body.classList.remove('boost'), 1200); }
 window.addEventListener('storage', e => { if (e.key === KEY){ load(); render(); } });
