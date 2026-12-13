@@ -213,7 +213,7 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
   .qr .date{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qr .title,.qr .sub,.qr p{color:#000}
 }
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 body.p-start .top .brand{visibility:hidden}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,13,15,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;padding:4px 0}
@@ -287,6 +287,17 @@ a.live{display:block;text-decoration:none;margin-top:16px}
 .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red2);animation:pulse 1.4s infinite;vertical-align:middle}
 .sponline{display:block;margin-top:22px;padding:12px 14px;border:1px dashed #3a3a42;color:var(--mut);font-size:14px;text-decoration:none}
 .sponline b{color:var(--txt)}
+.spb{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:34;height:50px;display:flex;align-items:center;gap:12px;padding:0 16px;background:linear-gradient(90deg,#1a0a0c,#111114 40%,#111114 60%,#1a0a0c);border-top:2px solid var(--red);text-decoration:none;color:var(--txt);overflow:hidden}
+.spb.hidden{display:none}
+.spl{flex:none;font-size:10px;font-weight:800;letter-spacing:2px;color:var(--red2);writing-mode:horizontal-tb;border-right:1px solid var(--line);padding-right:12px}
+.spn{flex:1;min-width:0;text-align:center;font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:900;font-size:24px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spn.in{animation:spIn .6s cubic-bezier(.2,.9,.3,1.1) both}.spn.out{animation:spOut .4s ease-in both}
+.spn small{font-family:Barlow;font-style:normal;font-weight:600;font-size:11px;letter-spacing:1px;color:var(--mut);margin-left:8px;vertical-align:middle}
+@keyframes spIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spOut{to{transform:translateX(-60px);opacity:0}}
+.spp{position:absolute;left:0;bottom:0;height:2px;background:var(--red2);width:0}
+.spp.run{animation:spRun 4s linear both}@keyframes spRun{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.spn.in,.spn.out,.spp.run{animation:none}}
 .kn2{display:flex;align-items:center;gap:10px}
 .trk{font-style:normal;flex:none;min-width:30px;height:30px;padding:0 4px;display:grid;place-items:center;background:var(--red);color:#fff;font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:900;font-size:17px;clip-path:polygon(22% 0,78% 0,100% 18%,88% 34%,88% 100%,12% 100%,12% 34%,0 18%)}
 .nrb{font-style:normal;display:inline-block;min-width:24px;margin-right:8px;padding:0 4px;background:var(--red);color:#fff;font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:900;text-align:center}
@@ -359,6 +370,7 @@ a.live{display:block;text-decoration:none;margin-top:16px}
   <span class="sp-slash"></span>
 </div>
 <main class="wrap" id="app"></main>
+<a class="spb noprint" id="spb" href="#/infos" aria-label="Unsere Sponsoren"><span class="spl">SPONSOR</span><span class="spn" id="spn"></span><i class="spp" id="spp"></i></a>
 <nav class="bnav noprint" id="bnav"></nav>
 <div id="tv" class="tv hidden"></div>
 
@@ -554,6 +566,7 @@ function render(){
   $('#bnav').innerHTML = [['start','Live'],['spiele','Spiele'],['essen','Essen'],['infos','Infos']]
     .map(([id, l]) => `<a href="#/${id === 'start' ? '' : id}" class="${act === id ? 'on' : ''}${id === 'essen' ? ' food' : ''}">${ICON[id]}<span>${l}</span></a>`).join('');
   $('#bnav').classList.toggle('hidden', R.p === 'qr');
+  $('#spb').classList.toggle('hidden', R.p === 'qr' || R.p === 'tv');
   const on = $('.tab.on'); if (on && on.parentNode) on.parentNode.scrollLeft = on.offsetLeft - 60;
 }
 
@@ -843,6 +856,14 @@ function beispielWeg(kid){ if (!confirm('Alle Beispiel-Teams, Ergebnisse und Tor
 function neueKlasse(){ const k = {id:uid(), name:'Neue Klasse', tag:'Sa', anpfiff:'', min:10, pause:2, teams:[], erg:{}, tore:{}, beispiel:false}; S.klassen.push(k); save(false); location.hash = '#/k/' + k.id + '/teams'; }
 
 window.addEventListener('hashchange', () => { render(); if (route().p !== 'tv') scrollTo(0, 0); });
+/* Sponsoren-Band: immer ein Sponsor, dann der nächste */
+const DEMO_SP = ['Autohaus Musterhof', 'Bäckerei Kornfeld', 'Sport-Shop am Markt', 'Getränkehandel Nahe'];
+let spI = -1;
+function spList(){ const l = (S.sponsoren || []).map(x => String(x || '').trim()).filter(Boolean); return l.length ? {l, demo:false} : {l:DEMO_SP, demo:true}; }
+function spNext(){ const el = $('#spn'), pr = $('#spp'); if (!el) return; const {l, demo} = spList(); spI = (spI + 1) % l.length;
+  const show = () => { el.innerHTML = esc(l[spI]) + (demo ? '<small>BEISPIEL</small>' : ''); el.classList.remove('out'); el.classList.add('in'); pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); };
+  if (el.textContent){ el.classList.remove('in'); el.classList.add('out'); setTimeout(show, 380); } else show(); }
+setTimeout(() => { spNext(); setInterval(spNext, 4000); }, 0);
 function boostFood(){ if (boostFood.done) return; boostFood.done = 1; document.body.classList.add('boost'); setTimeout(() => document.body.classList.remove('boost'), 1200); }
 window.addEventListener('storage', e => { if (e.key === KEY){ load(); render(); } });
 setInterval(() => { if (route().p !== 'tv' && document.querySelector('.dot') && !document.activeElement.matches('input,select,textarea')) render(); }, 30000);
