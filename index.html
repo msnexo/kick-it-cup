@@ -234,7 +234,31 @@ body.p-start .top .brand{visibility:hidden}
 .foodcta .fa{font-size:24px;color:var(--red2);font-weight:800}
 @keyframes foodcard{0%,100%{box-shadow:0 0 0 0 rgba(255,59,71,0)}50%{box-shadow:0 0 22px 2px rgba(255,59,71,.55)}}
 @keyframes shine{0%,60%{left:-80px}100%{left:110%}}
-body.boost .foodcta{animation:foodpop 1.1s cubic-bezier(.3,1.5,.5,1) 1}
+body.boost .foodhint{animation:foodpop 1.1s cubic-bezier(.3,1.5,.5,1) 1}
+.foodhint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px 7px 8px;border:1px solid var(--red);background:rgba(225,29,42,.12);color:var(--txt);text-decoration:none;font-size:14px;font-weight:600;border-radius:999px}
+.foodhint svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--red);color:#fff}
+.foodhint b{color:var(--red2)}
+.days .st{font-size:32px}
+.dayblk{margin-top:18px}
+.dh2{display:flex;align-items:baseline;gap:10px;font-size:28px;letter-spacing:.5px;margin-bottom:10px}
+.dh2 span{font-family:Barlow;font-style:normal;font-weight:600;font-size:16px;color:var(--red2);letter-spacing:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;min-height:76px;padding:14px 30px 12px 14px;background:linear-gradient(135deg,#1c1c20,#141417);border:1px solid var(--line);border-left:4px solid var(--red);text-decoration:none;color:var(--txt);transition:transform .15s,border-color .15s}
+.tile:active{transform:scale(.98)}
+.tile b{font-size:24px;line-height:1.05}
+.tile .ts{font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.tile .ts.lv{color:var(--red2);font-weight:800;letter-spacing:1px}
+.tile .ts.ok{color:var(--green)}
+.tile .tar{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mut)}
+.tile.lv{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset,0 0 18px rgba(255,59,71,.35);background:linear-gradient(135deg,#2a0e12,#151518)}
+.tile.dn{border-left-color:var(--green)}
+.nx1{margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid #3a2a2d;border-left:4px solid var(--red2)}
+.nxl{display:flex;justify-content:space-between;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--red2)}
+.nxl span{color:var(--txt);font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:22px;letter-spacing:0;line-height:1}
+.nxt{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:6px}
+.nxt b{font-size:19px;line-height:1.15}.nxt b:first-child{text-align:right}
+.nxt i{font-style:normal;color:var(--mut);font-weight:700;font-size:14px}
+.nx1+.next{margin-top:10px;border-top:0;padding-top:0}
 body.boost .bnav a.food:not(.on) svg{animation:navpop 1.1s cubic-bezier(.3,1.5,.5,1) 1}
 @keyframes foodpop{0%{transform:scale(1)}35%{transform:scale(1.06);box-shadow:0 0 30px 4px rgba(255,59,71,.8)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,59,71,0)}}
 @keyframes navpop{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -533,7 +557,8 @@ function liveBox(){
   const {k, g, nx} = L;
   const weitere = spiele(k).filter(x => !x.e && x.nr > (g || nx).nr).slice(0, g ? 2 : 2);
   const liste = (g ? [nx, ...weitere.slice(1)] : weitere).filter(Boolean).slice(0, 2);
-  const nextHtml = liste.length ? `<div class="next">${liste.map(x => `<div><span>${x.zeit || 'Spiel ' + x.nr}</span><b>${esc(tn(k,x.h))} – ${esc(tn(k,x.a))}</b></div>`).join('')}</div>` : '';
+  const nextHtml = liste.length ? `<div class="nx1"><div class="nxl">NÄCHSTES SPIEL<span>${liste[0].zeit || 'Spiel ' + liste[0].nr}</span></div><div class="nxt"><b>${esc(tn(k,liste[0].h))}</b><i>vs</i><b>${esc(tn(k,liste[0].a))}</b></div></div>` +
+    (liste[1] ? `<div class="next"><div><span>${liste[1].zeit || 'Spiel ' + liste[1].nr}</span><b>${esc(tn(k,liste[1].h))} – ${esc(tn(k,liste[1].a))}</b></div></div>` : '') : '';
   if (g){
     return `<a class="live" href="#/k/${k.id}">
       <div class="lbl"><span class="dot"></span>LIVE · ${esc(k.name)}<span class="mn">${minute(g.e,k)}' / ${k.min}'</span></div>
@@ -542,6 +567,12 @@ function liveBox(){
   return `<a class="live" href="#/k/${k.id}">
     <div class="lbl" style="color:var(--mut)">NÄCHSTES SPIEL · ${esc(k.name)}<span class="mn">${TAGE[k.tag]}</span></div>
     <div class="row"><div class="tm r">${esc(tn(k,nx.h))}</div><div class="sc h" style="font-size:40px">${nx.zeit || 'vs'}</div><div class="tm">${esc(tn(k,nx.a))}</div></div>${nextHtml}</a>`;
+}
+const TDAT = {Fr:'22.01.', Sa:'23.01.', So:'24.01.'};
+function tile(k){
+  const sp = spiele(k), lv = sp.some(g => g.e && g.e.st === 'live'), done = fertigAlle(k), nx = sp.find(g => !g.e);
+  const st = lv ? '<span class="ts lv"><i class="ldot"></i>LIVE</span>' : done ? '<span class="ts ok">✓ Beendet</span>' : `<span class="ts">${nx && nx.zeit ? 'Anpfiff ' + nx.zeit : 'Spielplan'}</span>`;
+  return `<a class="tile ${lv ? 'lv' : ''} ${done ? 'dn' : ''}" href="#/k/${k.id}"><b class="h">${esc(k.name)}</b>${st}<span class="tar">›</span></a>`;
 }
 function chip(k){
   const lv = spiele(k).some(g => g.e && g.e.st === 'live'), done = fertigAlle(k);
@@ -558,13 +589,13 @@ function foodCta(){
 }
 function viewLive(){
   let h = `<section class="hero2">${crown.replace('class="crown"','class="crown2"')}<div><h1 class="title h">KICK <b>IT</b> CUP</h1>
-    <div class="meta2"><span class="date2 h">${esc(S.info.datum)}</span><span>Sporthalle Nahe</span></div></div></section>`;
+    <div class="meta2"><span class="date2 h">${esc(S.info.datum)}</span><span>Sporthalle Nahe</span></div></div></section>
+    <a class="foodhint" href="#/essen">${ICON.essen}<span>Essen &amp; Trinken in der Halle</span><b>→</b></a>`;
   if (!CHEF) h += `<p class="demo1"><b>Demo</b> · Teams und Ergebnisse sind Beispiele</p>`;
   h += liveBox();
-  h += foodCta();
-  h += `<section class="sec"><h2 class="st s h">Spieltage</h2>` + TAG_ORDER.map(tag => {
+  h += `<section class="sec days"><h2 class="st h">Spieltage</h2>` + TAG_ORDER.map(tag => {
     const ks = S.klassen.filter(k => k.tag === tag); if (!ks.length) return '';
-    return `<div class="dayrow"><div class="dl h">${TAGE[tag]}</div><div class="chips">${ks.map(chip).join('')}</div></div>`;
+    return `<div class="dayblk"><div class="dh2 h">${TAGE[tag]}<span>${TDAT[tag] || ''}</span></div><div class="tiles">${ks.map(tile).join('')}</div></div>`;
   }).join('') + (CHEF ? `<button class="btn ghost" style="width:100%;margin-top:12px" onclick="neueKlasse()">+ Altersklasse hinzufügen</button>` : '') + `</section>`;
   const sp = S.sponsoren.filter(Boolean);
   h += `<a class="sponline" href="#/infos">${sp.length ? 'Mit Unterstützung von <b>' + sp.map(esc).join(' · ') + '</b>' : 'Sponsor werden: <b>Ihr Logo auf dem Turnier</b>'} →</a>`;
