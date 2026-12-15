@@ -337,6 +337,7 @@ a.live{display:block;text-decoration:none;margin-top:16px}
 .crow{display:grid;grid-template-columns:1fr 50px 1fr;gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:15px;align-items:center}
 .crow b{text-align:center;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:20px}
 .crow .l{text-align:right}
+.dlist .crow:first-child{border-top:0}
 .more summary{color:var(--red2);font-weight:600;padding:8px 0 12px;cursor:pointer;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .rk.first{border-left:4px solid var(--red)}
@@ -728,9 +729,9 @@ function vSpielplan(k){
   const done = sp.filter(g => g.e && g.e.st === 'fertig'), rest = sp.filter(g => !(g.e && g.e.st === 'fertig'));
   let h = '';
   if (done.length){
-    h += `<details class="fold" ${rest.length ? '' : 'open'}><summary>Beendete Spiele <span class="mut">${done.length}</span></summary>` +
-      (CHEF ? `<div style="padding:10px">${done.map(g => gameCard(k, g)).join('')}</div>` :
-      done.map(g => `<div class="crow"><span class="l ${g.e.h > g.e.a ? 'win' : 'lose'}">${esc(tn(k,g.h))}</span><b>${g.e.h}:${g.e.a}</b><span class="${g.e.a > g.e.h ? 'win' : 'lose'}">${esc(tn(k,g.a))}</span></div>`).join('')) + `</details>`;
+    h += `<h3 class="round h">Gespielt <span class="tagx">${done.length} ${done.length === 1 ? 'Spiel' : 'Spiele'}</span></h3>` +
+      (CHEF ? done.map(g => gameCard(k, g)).join('') :
+      `<div class="fold dlist">` + done.map(g => `<div class="crow"><span class="l ${g.e.h > g.e.a ? 'win' : 'lose'}">${esc(tn(k,g.h))}</span><b>${g.e.h}:${g.e.a}</b><span class="${g.e.a > g.e.h ? 'win' : 'lose'}">${esc(tn(k,g.a))}</span></div>`).join('') + `</div>`);
   }
   if (rest.length) h += `<h3 class="round h">${rest.some(g => g.e) ? 'Jetzt & als Nächstes' : 'Kommende Spiele'}</h3>` + rest.map(g => gameCard(k, g)).join('');
   else h += `<div class="demo">Alle Spiele sind beendet. <a href="#/k/${k.id}/beste" style="color:var(--red2)">Zur Siegerehrung →</a></div>`;
