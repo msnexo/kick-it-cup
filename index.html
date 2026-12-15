@@ -159,6 +159,14 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 .menu .it{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
 .menu .it:last-child{border-bottom:0}
 .menu .it b{font-weight:600}
+.plan{padding:0;overflow:hidden;margin-bottom:14px}
+.plan .ph{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;font-weight:700}
+.plan .ph .pin{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px}
+.plan a.img{display:block;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan a.img img{display:block;width:100%;height:auto}
+.plan .zoom{font-size:12px;color:var(--mut);padding:6px 14px 0}
+.plan ol{margin:8px 0 0;padding:4px 14px 14px 34px;line-height:1.55}
+.plan ol li::marker{color:var(--red);font-weight:700}
 .menu .it span{display:block;color:var(--mut);font-size:14px}
 .menu .pr{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:22px;white-space:nowrap}
 .mg{font-size:22px;margin:16px 0 4px;color:var(--red2)}
@@ -637,8 +645,18 @@ function viewLive(){
   return h;
 }
 
+function planCard(){
+  return `<div class="card plan"><div class="ph"><span class="pin">➜</span>So findest du zum Essen</div>
+    <a class="img" href="hallenplan.png" target="_blank" rel="noopener"><img src="hallenplan.png" alt="Hallenplan: Weg von der Halle zum Verkauf Essen und Trinken" loading="lazy"></a>
+    <div class="zoom">Plan antippen zum Vergrößern</div>
+    <ol><li>Aus der Halle durch den <b>Ein-/Ausgang Halle / Turnierleitung</b></li>
+      <li>Geradeaus den Gang entlang, an den <b>WCs</b> vorbei</li>
+      <li>Am Ende <b>links</b> abbiegen, durch die <b>Doppeltür</b></li>
+      <li>Dort ist der <b>Verkauf Essen &amp; Trinken</b> mit Sitzplätzen und Stehtischen</li></ol></div>`;
+}
+
 function viewEssen(){
-  let h = `<section class="sec" style="margin-top:22px"><h2 class="st h">Essen & Trinken</h2>`;
+  let h = `<section class="sec" style="margin-top:22px"><h2 class="st h">Essen & Trinken</h2>` + planCard();
   if (CHEF){
     h += `<input class="in" value="${esc(S.essenText)}" onchange="S.essenText=this.value;save()" style="margin-bottom:12px">` +
       S.essen.map((g, gi) => `<div class="ed">
